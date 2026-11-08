@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" agent="Claude">
+  <diagram name="Governance Structure" id="gov-structure-1">
+    <mxGraphModel dx="1585" dy="917" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" value="AgriSense Pakistan — Information Assurance Governance Structure" vertex="1">
+          <mxGeometry height="40" width="800" x="380" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="board" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Board of Directors&lt;br&gt;(Strategic oversight &amp;amp; accountability)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="260" x="640" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="itmgr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="IT Manager&#xa;(Enterprise IT operations)" vertex="1">
+          <mxGeometry height="60" width="200" x="20" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudadmin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Cloud Administrator&#xa;(Cloud infrastructure &amp; security configuration)" vertex="1">
+          <mxGeometry height="60" width="220" x="240" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="socmgr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="SOC Manager&#xa;(Security monitoring &amp; incident coordination)" vertex="1">
+          <mxGeometry height="60" width="230" x="480" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="dataowner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Data Protection / Data Owner&#xa;(Data classification &amp; protection)" vertex="1">
+          <mxGeometry height="60" width="230" x="730" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="ailead" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="AI / Data Science Lead&#xa;(AI systems &amp; model governance)" vertex="1">
+          <mxGeometry height="60" width="230" x="980" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="board" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="riskcom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="board" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="ceo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="board" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3b" edge="1" parent="1" source="audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;" target="riskcom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="ceo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="cio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="ceo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="ciso">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="ceo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="cro">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="ceo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="compliance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="ceo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="otmgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ceo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="bizowners">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="cio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="itmgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="cio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="cloudadmin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="ciso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" target="socmgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ciso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;strokeColor=#82b366;" target="cloudadmin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="ciso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;strokeColor=#82b366;" target="dataowner">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="ciso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;strokeColor=#82b366;" target="ailead">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="ciso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;strokeColor=#82b366;" target="otmgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="dataowner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;strokeColor=#d79b00;" target="ailead">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" parent="1" style="text;html=1;fontSize=11;align=left;" value="Solid line = direct reporting" vertex="1">
+          <mxGeometry height="20" width="220" x="80" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" parent="1" style="text;html=1;fontSize=11;align=left;" value="Dashed line = coordination / supporting function (per Technology Ownership, Sec 3.4)" vertex="1">
+          <mxGeometry height="20" width="500" x="80" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="riskcom" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Risk Committee&lt;br&gt;(Enterprise risk oversight &amp;amp; risk appetite)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="340" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ceo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" value="CEO&#xa;(Overall organizational leadership)" vertex="1">
+          <mxGeometry height="60" width="260" x="640" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Internal Audit&lt;br&gt;(Independent assurance &amp;amp; audit)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="1000" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cio" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="CIO&#xa;(Enterprise IT &amp; technology strategy)" vertex="1">
+          <mxGeometry height="60" width="220" x="80" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ciso" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="CISO&#xa;(Cybersecurity &amp; Information Assurance)" vertex="1">
+          <mxGeometry height="60" width="220" x="340" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="cro" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="Chief Risk Officer&#xa;(Enterprise risk management)" vertex="1">
+          <mxGeometry height="60" width="220" x="600" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="compliance" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="Compliance Officer&#xa;(Regulatory &amp; compliance requirements)" vertex="1">
+          <mxGeometry height="60" width="220" x="860" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="otmgr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="OT Engineering Manager&#xa;(OT infrastructure &amp; industrial systems)" vertex="1">
+          <mxGeometry height="60" width="220" x="1120" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="bizowners" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="Business Owners&#xa;(Own business processes &amp; associated risks)" vertex="1">
+          <mxGeometry height="60" width="220" x="1380" y="300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

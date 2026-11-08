@@ -1,0 +1,37 @@
+sample_id,sample_unit,check,owner,date_tested,tester,recommendation,approver,approved_before_action,result,note
+C25-S001,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-11-02,Internal Audit,IRR-600,agronomist4,yes,PASS,Check satisfied
+C25-S002,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-16,Internal Audit,IRR-601,agronomist2,yes,PASS,Check satisfied
+C25-S003,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-29,Internal Audit,IRR-602,agronomist1,yes,PASS,Check satisfied
+C25-S004,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-24,Internal Audit,IRR-603,agronomist4,yes,PASS,Check satisfied
+C25-S005,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-26,Internal Audit,IRR-604,agronomist4,no,FAIL,Approval recorded after the action was executed
+C25-S006,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-21,Internal Audit,IRR-605,agronomist1,yes,PASS,Check satisfied
+C25-S007,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-28,Internal Audit,IRR-606,agronomist3,yes,PASS,Check satisfied
+C25-S008,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-19,Internal Audit,IRR-607,agronomist3,yes,PASS,Check satisfied
+C25-S009,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-11-04,Internal Audit,IRR-608,agronomist2,yes,PASS,Check satisfied
+C25-S010,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-11-03,Internal Audit,IRR-609,agronomist4,yes,PASS,Check satisfied
+C25-S011,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-16,Internal Audit,IRR-610,agronomist1,yes,PASS,Check satisfied
+C25-S012,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-29,Internal Audit,IRR-611,agronomist4,yes,PASS,Check satisfied
+C25-S013,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-30,Internal Audit,IRR-612,agronomist4,yes,PASS,Check satisfied
+C25-S014,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-11-04,Internal Audit,IRR-613,agronomist2,yes,PASS,Check satisfied
+C25-S015,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-15,Internal Audit,IRR-614,agronomist3,yes,PASS,Check satisfied
+C25-S016,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-18,Internal Audit,IRR-615,agronomist2,yes,PASS,Check satisfied
+C25-S017,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-28,Internal Audit,IRR-616,agronomist2,yes,PASS,Check satisfied
+C25-S018,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-23,Internal Audit,IRR-617,agronomist4,yes,PASS,Check satisfied
+C25-S019,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-31,Internal Audit,IRR-618,agronomist2,yes,PASS,Check satisfied
+C25-S020,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-21,Internal Audit,IRR-619,agronomist3,yes,PASS,Check satisfied
+C25-S021,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-20,Internal Audit,IRR-620,agronomist3,yes,PASS,Check satisfied
+C25-S022,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-15,Internal Audit,IRR-621,agronomist1,yes,PASS,Check satisfied
+C25-S023,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-21,Internal Audit,IRR-622,agronomist4,yes,PASS,Check satisfied
+C25-S024,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-27,Internal Audit,IRR-623,agronomist1,yes,PASS,Check satisfied
+C25-S025,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-26,Internal Audit,IRR-624,agronomist4,yes,PASS,Check satisfied
+C25-S026,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-17,Internal Audit,IRR-625,agronomist1,yes,PASS,Check satisfied
+C25-S027,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-26,Internal Audit,IRR-626,agronomist1,yes,PASS,Check satisfied
+C25-S028,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-23,Internal Audit,IRR-627,agronomist2,yes,PASS,Check satisfied
+C25-S029,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-21,Internal Audit,IRR-628,agronomist3,yes,PASS,Check satisfied
+C25-S030,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-23,Internal Audit,IRR-629,agronomist1,yes,PASS,Check satisfied
+C25-S031,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-24,Internal Audit,IRR-630,agronomist1,yes,PASS,Check satisfied
+C25-S032,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-11-01,Internal Audit,IRR-631,agronomist1,yes,PASS,Check satisfied
+C25-S033,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-22,Internal Audit,IRR-632,agronomist4,yes,PASS,Check satisfied
+C25-S034,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-11-01,Internal Audit,IRR-633,agronomist3,yes,PASS,Check satisfied
+C25-S035,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-19,Internal Audit,IRR-634,agronomist2,yes,PASS,Check satisfied
+C25-S036,high-impact recommendation,approved by named person before action,AI/Data Science Lead,2026-10-19,Internal Audit,IRR-635,agronomist2,yes,PASS,Check satisfied

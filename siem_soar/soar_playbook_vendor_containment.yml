@@ -1,0 +1,14 @@
+# SOAR playbook: contain suspected vendor-access compromise (supports Lessons Learned action in Assignment 3, 4.5)
+name: PB-01 Vendor access compromise
+trigger: [asp-001, asp-002, asp-003]          # any two within 30 minutes
+severity_mapping: {asp-001: P2, asp-002: P1, asp-003: P1}
+steps:
+  - id: enrich      ; action: add vendor owner, ticket, approved window, geo-IP to the case
+  - id: notify      ; action: page SOC Manager and OT Engineering Manager (acknowledge within 15 min for P1)
+  - id: approve     ; action: CISO or delegate approves containment            # human-in-the-loop gate
+  - id: disable     ; action: disable vendor accounts, revoke PAM check-outs, block VPN + jump host
+  - id: isolate     ; action: isolate OT zone at firewall A15 (manual irrigation switch-over by OT Eng. Manager)
+  - id: preserve    ; action: snapshot jump host and OT server, export logs to immutable store
+  - id: ticket      ; action: open P1 incident, start timeline, start 2 h containment clock
+rollback: CISO can re-enable accounts after eradication checklist is signed
+metrics: [time_to_detect, time_to_contain, time_to_recover]

@@ -1,0 +1,21 @@
+sample_id,sample_unit,check,owner,date_tested,tester,step,planned_min,actual_min,result,note
+C29-S001,failover test step,completed as planned within RTO,CIO,2026-10-24,Internal Audit,failover step 1,15,12,PASS,Check satisfied
+C29-S002,failover test step,completed as planned within RTO,CIO,2026-10-28,Internal Audit,failover step 2,15,14,PASS,Check satisfied
+C29-S003,failover test step,completed as planned within RTO,CIO,2026-10-28,Internal Audit,failover step 3,15,9,PASS,Check satisfied
+C29-S004,failover test step,completed as planned within RTO,CIO,2026-10-17,Internal Audit,failover step 4,15,12,PASS,Check satisfied
+C29-S005,failover test step,completed as planned within RTO,CIO,2026-10-27,Internal Audit,failover step 5,15,11,PASS,Check satisfied
+C29-S006,failover test step,completed as planned within RTO,CIO,2026-10-21,Internal Audit,failover step 6,15,15,PASS,Check satisfied
+C29-S007,failover test step,completed as planned within RTO,CIO,2026-11-01,Internal Audit,failover step 7,15,15,PASS,Check satisfied
+C29-S008,failover test step,completed as planned within RTO,CIO,2026-11-02,Internal Audit,failover step 8,15,13,PASS,Check satisfied
+C29-S009,failover test step,completed as planned within RTO,CIO,2026-10-23,Internal Audit,failover step 9,15,11,PASS,Check satisfied
+C29-S010,failover test step,completed as planned within RTO,CIO,2026-10-22,Internal Audit,failover step 10,15,11,PASS,Check satisfied
+C29-S011,failover test step,completed as planned within RTO,CIO,2026-11-01,Internal Audit,failover step 11,15,7,PASS,Check satisfied
+C29-S012,failover test step,completed as planned within RTO,CIO,2026-10-21,Internal Audit,failover step 12,15,10,PASS,Check satisfied
+C29-S013,failover test step,completed as planned within RTO,CIO,2026-10-20,Internal Audit,failover step 13,15,7,PASS,Check satisfied
+C29-S014,failover test step,completed as planned within RTO,CIO,2026-10-29,Internal Audit,failover step 14,15,22,FAIL,Failover step exceeded planned time
+C29-S015,failover test step,completed as planned within RTO,CIO,2026-10-20,Internal Audit,failover step 15,15,9,PASS,Check satisfied
+C29-S016,failover test step,completed as planned within RTO,CIO,2026-10-22,Internal Audit,failover step 16,15,10,PASS,Check satisfied
+C29-S017,failover test step,completed as planned within RTO,CIO,2026-11-03,Internal Audit,failover step 17,15,12,PASS,Check satisfied
+C29-S018,failover test step,completed as planned within RTO,CIO,2026-10-29,Internal Audit,failover step 18,15,13,PASS,Check satisfied
+C29-S019,failover test step,completed as planned within RTO,CIO,2026-10-16,Internal Audit,failover step 19,15,10,PASS,Check satisfied
+C29-S020,failover test step,completed as planned within RTO,CIO,2026-10-24,Internal Audit,failover step 20,15,7,PASS,Check satisfied

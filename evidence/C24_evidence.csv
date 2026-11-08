@@ -1,0 +1,21 @@
+sample_id,sample_unit,check,owner,date_tested,tester,week,report,input_check,result,note
+C24-S001,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-26,Internal Audit,2026-W39,on time,on,PASS,Check satisfied
+C24-S002,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-11-03,Internal Audit,2026-W40,late/missing,off,FAIL,Weekly drift report issued late / input check disabled
+C24-S003,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-11-01,Internal Audit,2026-W41,on time,on,PASS,Check satisfied
+C24-S004,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-29,Internal Audit,2026-W42,on time,on,PASS,Check satisfied
+C24-S005,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-18,Internal Audit,2026-W43,on time,on,PASS,Check satisfied
+C24-S006,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-11-05,Internal Audit,2026-W44,late/missing,off,FAIL,Weekly drift report issued late / input check disabled
+C24-S007,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-11-03,Internal Audit,2026-W45,on time,on,PASS,Check satisfied
+C24-S008,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-11-01,Internal Audit,2026-W39,late/missing,off,FAIL,Weekly drift report issued late / input check disabled
+C24-S009,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-31,Internal Audit,2026-W40,on time,on,PASS,Check satisfied
+C24-S010,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-11-04,Internal Audit,2026-W41,on time,on,PASS,Check satisfied
+C24-S011,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-11-03,Internal Audit,2026-W42,on time,on,PASS,Check satisfied
+C24-S012,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-16,Internal Audit,2026-W43,on time,on,PASS,Check satisfied
+C24-S013,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-24,Internal Audit,2026-W44,on time,on,PASS,Check satisfied
+C24-S014,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-19,Internal Audit,2026-W45,on time,on,PASS,Check satisfied
+C24-S015,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-18,Internal Audit,2026-W39,on time,on,PASS,Check satisfied
+C24-S016,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-28,Internal Audit,2026-W40,on time,on,PASS,Check satisfied
+C24-S017,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-22,Internal Audit,2026-W41,on time,on,PASS,Check satisfied
+C24-S018,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-18,Internal Audit,2026-W42,on time,on,PASS,Check satisfied
+C24-S019,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-17,Internal Audit,2026-W43,on time,on,PASS,Check satisfied
+C24-S020,weekly drift report / input check,"report issued on time, input checks on",AI/Data Science Lead,2026-10-18,Internal Audit,2026-W44,on time,on,PASS,Check satisfied

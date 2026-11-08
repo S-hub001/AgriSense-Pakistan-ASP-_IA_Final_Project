@@ -1,0 +1,13 @@
+sample_id,sample_unit,check,owner,date_tested,tester,drone,baseline_ver,drift_item,footage_encrypted,result,note
+C12-S001,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-22,Internal Audit,DR-01,v1.2,none,yes,PASS,Check satisfied
+C12-S002,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-30,Internal Audit,DR-02,v1.2,none,yes,PASS,Check satisfied
+C12-S003,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-16,Internal Audit,DR-03,v1.2,none,yes,PASS,Check satisfied
+C12-S004,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-11-01,Internal Audit,DR-04,v1.2,none,yes,PASS,Check satisfied
+C12-S005,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-26,Internal Audit,DR-05,v1.2,none,yes,PASS,Check satisfied
+C12-S006,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-22,Internal Audit,DR-06,v1.2,none,yes,PASS,Check satisfied
+C12-S007,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-11-01,Internal Audit,DR-07,v1.2,none,yes,PASS,Check satisfied
+C12-S008,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-27,Internal Audit,DR-08,v1.2,none,yes,PASS,Check satisfied
+C12-S009,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-29,Internal Audit,DR-09,v1.2,geofence/storage,yes,FAIL,Configuration drift from baseline (geofence / storage encryption)
+C12-S010,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-17,Internal Audit,DR-10,v1.2,geofence/storage,no,FAIL,Configuration drift from baseline (geofence / storage encryption)
+C12-S011,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-22,Internal Audit,DR-11,v1.2,none,yes,PASS,Check satisfied
+C12-S012,drone,"matches configuration baseline, footage encrypted",Operations Manager,2026-10-16,Internal Audit,DR-12,v1.2,none,yes,PASS,Check satisfied

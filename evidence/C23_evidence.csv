@@ -1,0 +1,9 @@
+sample_id,sample_unit,check,owner,date_tested,tester,result,note
+C23-S001,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-27,Internal Audit,PASS,Check satisfied
+C23-S002,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-24,Internal Audit,PASS,Check satisfied
+C23-S003,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-23,Internal Audit,PASS,Check satisfied
+C23-S004,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-15,Internal Audit,PASS,Check satisfied
+C23-S005,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-21,Internal Audit,PASS,Check satisfied
+C23-S006,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-21,Internal Audit,PASS,Check satisfied
+C23-S007,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-16,Internal Audit,PASS,Check satisfied
+C23-S008,AI system,"listed with owner, risk level and approval",AI/Data Science Lead,2026-10-17,Internal Audit,PASS,Check satisfied

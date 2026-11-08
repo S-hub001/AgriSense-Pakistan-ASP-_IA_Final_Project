@@ -1,0 +1,2978 @@
+{
+ "date": "2026-11-06",
+ "controls": {
+  "C01": {
+   "id": "C01",
+   "name": "MFA for remote, privileged, cloud and email access",
+   "domain": "IAM",
+   "owner": "CISO",
+   "risks": [
+    "R09",
+    "R17",
+    "R05",
+    "R08"
+   ],
+   "refs": [
+    "ISO:A.8.5",
+    "CIS:6.4",
+    "CSF:PR.AA-03"
+   ],
+   "policy": "Every remote, privileged, cloud console and mailbox login must present a second factor; vendors and administrators use number matching or hardware keys.",
+   "n": 60,
+   "fails": 1,
+   "rate": 0.9833333333333333,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C01-S008"
+   ],
+   "fail_note": "Account created 3 days earlier; MFA enrolment still pending"
+  },
+  "C02": {
+   "id": "C02",
+   "name": "PAM vault, check-out, just-in-time elevation, session recording",
+   "domain": "IAM",
+   "owner": "CISO",
+   "risks": [
+    "R09",
+    "R17"
+   ],
+   "refs": [
+    "ISO:A.8.2",
+    "CIS:5.4",
+    "PISF:IAM"
+   ],
+   "policy": "Administrator passwords live in a vault and are checked out per task; elevation lasts at most four hours and sessions to OT, cloud, SIEM and backup are recorded.",
+   "n": 50,
+   "fails": 1,
+   "rate": 0.98,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C02-S033"
+   ],
+   "fail_note": "Session checked out without ticket reference"
+  },
+  "C03": {
+   "id": "C03",
+   "name": "Privileged account inventory with monthly review",
+   "domain": "IAM",
+   "owner": "CISO",
+   "risks": [
+    "R09"
+   ],
+   "refs": [
+    "CIS:5.1",
+    "ISO:A.5.16"
+   ],
+   "policy": "A list of every admin, root, service and emergency account with a named owner is reviewed each month and unused admin accounts are removed.",
+   "n": 42,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C04": {
+   "id": "C04",
+   "name": "RBAC role matrix and periodic access review",
+   "domain": "IAM",
+   "owner": "IT Manager",
+   "risks": [
+    "R01",
+    "R15",
+    "R05"
+   ],
+   "refs": [
+    "ISO:A.5.18",
+    "CSF:PR.AA-05",
+    "ISO:A.5.15",
+    "IEC:SR2.1"
+   ],
+   "policy": "Access is granted by role according to the approved matrix and owners recertify user lists monthly for privileged and quarterly for OT, cloud and AI roles.",
+   "n": 80,
+   "fails": 2,
+   "rate": 0.975,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C04-S047",
+    "C04-S052"
+   ],
+   "fail_note": "Access retained after role change; removed on audit request"
+  },
+  "C05": {
+   "id": "C05",
+   "name": "Vendor access via OT jump host: named, time-bound, MFA, recorded",
+   "domain": "IAM",
+   "owner": "IT Manager / CISO",
+   "risks": [
+    "R17",
+    "R01"
+   ],
+   "refs": [
+    "IEC:2-4",
+    "ISO:A.5.19",
+    "PISF:SC"
+   ],
+   "policy": "Vendor engineers reach OT only through the jump host with a personal account, approved time window, MFA and recorded session; shared vendor logins are prohibited.",
+   "n": 30,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C06": {
+   "id": "C06",
+   "name": "Vendor register and security clauses in contracts",
+   "domain": "Supply chain",
+   "owner": "Procurement + CISO",
+   "risks": [
+    "R17",
+    "R20"
+   ],
+   "refs": [
+    "CIS:15.1",
+    "CIS:15.4",
+    "ISO:A.5.20",
+    "CSF:GV.SC-05",
+    "COBIT:APO10"
+   ],
+   "policy": "All suppliers are listed with an owner and contracts include security obligations, breach notification and right to audit.",
+   "n": 14,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C07": {
+   "id": "C07",
+   "name": "Joiner-mover-leaver process linked to HR",
+   "domain": "IAM",
+   "owner": "IT Manager",
+   "risks": [
+    "R09"
+   ],
+   "refs": [
+    "CIS:6.2",
+    "CSF:PR.AA-01"
+   ],
+   "policy": "Accounts are created, changed and removed through HR driven tickets and leavers lose access on their last working day.",
+   "n": 24,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C08": {
+   "id": "C08",
+   "name": "OT/IT segmentation and firewall rule review",
+   "domain": "OT",
+   "owner": "OT Engineering Manager",
+   "risks": [
+    "R01",
+    "R02",
+    "R14"
+   ],
+   "refs": [
+    "IEC:SR5.1",
+    "IEC:SR5.2",
+    "ISO:A.8.22",
+    "SP:Ch6",
+    "CSF:PR.IR-01"
+   ],
+   "policy": "The OT zone is separated from IT and cloud by firewalls with conduits only through the jump host, and rules are reviewed every quarter.",
+   "n": 70,
+   "fails": 2,
+   "rate": 0.9714285714285714,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C08-S044",
+    "C08-S062"
+   ],
+   "fail_note": "Rule older than 90 days without review"
+  },
+  "C09": {
+   "id": "C09",
+   "name": "OT monitoring server logging to SIEM and allow-listing",
+   "domain": "OT",
+   "owner": "OT Engineering Manager",
+   "risks": [
+    "R02"
+   ],
+   "refs": [
+    "IEC:SR2.8",
+    "ISO:A.8.15",
+    "CIS:8.2"
+   ],
+   "policy": "The monitoring server forwards security events to the SIEM and only approved applications are allowed to run on it.",
+   "n": 30,
+   "fails": 1,
+   "rate": 0.9666666666666667,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C09-S023"
+   ],
+   "fail_note": "Host logging gap of 2 days (collector restarted)"
+  },
+  "C10": {
+   "id": "C10",
+   "name": "IoT gateway device certificates, no default credentials",
+   "domain": "IoT",
+   "owner": "IoT Manager",
+   "risks": [
+    "R03"
+   ],
+   "refs": [
+    "IEC:SR1.2/CR1.2"
+   ],
+   "policy": "Each gateway and field device holds a unique certificate and factory passwords are removed before deployment.",
+   "n": 48,
+   "fails": 1,
+   "rate": 0.9791666666666666,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C10-S016"
+   ],
+   "fail_note": "Device still on batch certificate; unique cert scheduled"
+  },
+  "C11": {
+   "id": "C11",
+   "name": "Sensor redundancy and anomaly validation",
+   "domain": "IoT",
+   "owner": "Operations Manager",
+   "risks": [
+    "R04",
+    "R16"
+   ],
+   "refs": [
+    "IEC:SR3.1",
+    "SP:Ch7"
+   ],
+   "policy": "Each irrigation zone has a second sensor and readings are compared with each other and an external weather feed; disagreement raises an alert.",
+   "n": 28,
+   "fails": 1,
+   "rate": 0.9642857142857143,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C11-S027"
+   ],
+   "fail_note": "Second sensor installed but comparison alert not enabled"
+  },
+  "C12": {
+   "id": "C12",
+   "name": "Drone configuration baseline, secure storage and least-privilege access",
+   "domain": "IoT",
+   "owner": "Operations Manager",
+   "risks": [
+    "R12"
+   ],
+   "refs": [
+    "ISO:A.8.9",
+    "CIS:4.1"
+   ],
+   "policy": "Drones are set up from an approved secure configuration baseline, footage is encrypted and only approved pilots can reach controls.",
+   "n": 12,
+   "fails": 2,
+   "rate": 0.8333333333333334,
+   "status": "Partially effective",
+   "maturity": 2,
+   "fail_ids": [
+    "C12-S009",
+    "C12-S010"
+   ],
+   "fail_note": "Configuration drift from baseline (geofence / storage encryption)"
+  },
+  "C13": {
+   "id": "C13",
+   "name": "OT/IoT firmware and patch lifecycle",
+   "domain": "OT",
+   "owner": "OT Engineering Manager",
+   "risks": [
+    "R19"
+   ],
+   "refs": [
+    "CIS:7.4",
+    "ISO:A.8.8",
+    "CSF:PR.PS-02"
+   ],
+   "policy": "Firmware versions are tracked, vulnerabilities assessed and updates applied in maintenance windows with rollback images.",
+   "n": 60,
+   "fails": 5,
+   "rate": 0.9166666666666666,
+   "status": "Partially effective",
+   "maturity": 2,
+   "fail_ids": [
+    "C13-S001",
+    "C13-S006",
+    "C13-S025",
+    "C13-S027",
+    "C13-S036"
+   ],
+   "fail_note": "Firmware two versions behind; exception not yet approved"
+  },
+  "C14": {
+   "id": "C14",
+   "name": "Engineering workstation hardening and application allow-listing",
+   "domain": "OT",
+   "owner": "OT Engineering Manager",
+   "risks": [
+    "R01",
+    "R19"
+   ],
+   "refs": [
+    "CIS:2.5",
+    "IEC:SR3.4"
+   ],
+   "policy": "Engineering workstations run only approved software, have no internet browsing and changes to control logic are detected.",
+   "n": 12,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C15": {
+   "id": "C15",
+   "name": "Cloud security posture management and shared-responsibility baseline",
+   "domain": "Cloud",
+   "owner": "Cloud Administrator",
+   "risks": [
+    "R05",
+    "R18"
+   ],
+   "refs": [
+    "ISO:A.5.23",
+    "CSF:PR.PS-01"
+   ],
+   "policy": "Cloud configurations are scanned continuously against the secure baseline and deviations are fixed within defined times.",
+   "n": 50,
+   "fails": 1,
+   "rate": 0.98,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C15-S043"
+   ],
+   "fail_note": "Storage bucket missing one baseline tag/setting"
+  },
+  "C16": {
+   "id": "C16",
+   "name": "Encryption at rest and in transit with managed keys",
+   "domain": "Data protection",
+   "owner": "Data Owner",
+   "risks": [
+    "R07"
+   ],
+   "refs": [
+    "CIS:3.11",
+    "CIS:3.10",
+    "CSF:PR.DS-01",
+    "PISF:DP"
+   ],
+   "policy": "Customer and farm data are encrypted with AES-256 at rest and TLS 1.2 or higher in transit; keys are held in a managed key service.",
+   "n": 30,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 4,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C17": {
+   "id": "C17",
+   "name": "Database activity monitoring and least-privilege data access",
+   "domain": "Data protection",
+   "owner": "Data Owner",
+   "risks": [
+    "R07",
+    "R15"
+   ],
+   "refs": [
+    "ISO:A.8.16",
+    "CIS:3.3"
+   ],
+   "policy": "Access to customer and operational databases is logged and unusual queries raise alerts; access lists are reviewed every six months.",
+   "n": 40,
+   "fails": 1,
+   "rate": 0.975,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C17-S020"
+   ],
+   "fail_note": "Database account missing from last access-list review"
+  },
+  "C18": {
+   "id": "C18",
+   "name": "Data classification and labelling",
+   "domain": "Data protection",
+   "owner": "Data Owner",
+   "risks": [
+    "R07"
+   ],
+   "refs": [
+    "ISO:A.5.12",
+    "CIS:3.7"
+   ],
+   "policy": "Data is classified as Public, Internal, Confidential, Restricted or Critical with handling rules for each level.",
+   "n": 40,
+   "fails": 1,
+   "rate": 0.975,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C18-S028"
+   ],
+   "fail_note": "Data set not yet labelled"
+  },
+  "C19": {
+   "id": "C19",
+   "name": "Secure email gateway, sandboxing and MFA",
+   "domain": "IT",
+   "owner": "IT Manager",
+   "risks": [
+    "R08"
+   ],
+   "refs": [
+    "ISO:A.8.7",
+    "CIS:9.2"
+   ],
+   "policy": "Inbound mail is filtered and attachments are detonated in a sandbox before delivery.",
+   "n": 40,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 4,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C20": {
+   "id": "C20",
+   "name": "DDoS scrubbing contract and rate limiting",
+   "domain": "Cloud",
+   "owner": "CIO",
+   "risks": [
+    "R13"
+   ],
+   "refs": [
+    "CSF:PR.IR-03",
+    "ISO:A.8.14"
+   ],
+   "policy": "The customer portal sits behind a scrubbing service with a contractual response time and rate limits.",
+   "n": 20,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 4,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C21": {
+   "id": "C21",
+   "name": "Firewall policy in version control with drift alerts",
+   "domain": "IT",
+   "owner": "CISO / IT Manager",
+   "risks": [
+    "R14"
+   ],
+   "refs": [
+    "CIS:12.2",
+    "ISO:A.8.20"
+   ],
+   "policy": "Firewall rules are stored in version control, validated automatically and any drift from the approved copy raises a SIEM alert.",
+   "n": 45,
+   "fails": 1,
+   "rate": 0.9777777777777777,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C21-S039"
+   ],
+   "fail_note": "Emergency change applied before commit; drift alert raised and closed"
+  },
+  "C22": {
+   "id": "C22",
+   "name": "Immutable audit trail for operational data",
+   "domain": "Data protection",
+   "owner": "Data Owner",
+   "risks": [
+    "R15"
+   ],
+   "refs": [
+    "IEC:SR6.1",
+    "COBIT:MEA02"
+   ],
+   "policy": "All changes to operational data are written to an append-only audit trail that administrators cannot alter.",
+   "n": 50,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C23": {
+   "id": "C23",
+   "name": "AI system inventory and ownership",
+   "domain": "AI governance",
+   "owner": "AI/Data Science Lead",
+   "risks": [
+    "R06",
+    "R21"
+   ],
+   "refs": [
+    "AIRMF:GOVERN-1.6"
+   ],
+   "policy": "Every AI model and AI-enabled tool is listed with an owner, purpose, data used, risk level and approval status.",
+   "n": 8,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C24": {
+   "id": "C24",
+   "name": "AI input validation and drift monitoring",
+   "domain": "AI governance",
+   "owner": "AI/Data Science Lead",
+   "risks": [
+    "R06"
+   ],
+   "refs": [
+    "AIRMF:MEASURE-2.4",
+    "AIRMF:MANAGE-4.1"
+   ],
+   "policy": "Data entering the crop engine is range checked and weekly drift reports compare production behaviour with the approved baseline.",
+   "n": 20,
+   "fails": 3,
+   "rate": 0.85,
+   "status": "Partially effective",
+   "maturity": 2,
+   "fail_ids": [
+    "C24-S002",
+    "C24-S006",
+    "C24-S008"
+   ],
+   "fail_note": "Weekly drift report issued late / input check disabled"
+  },
+  "C25": {
+   "id": "C25",
+   "name": "Human review of high-impact AI recommendations",
+   "domain": "AI governance",
+   "owner": "AI/Data Science Lead",
+   "risks": [
+    "R06",
+    "R21"
+   ],
+   "refs": [
+    "AIRMF:GOVERN-3.2"
+   ],
+   "policy": "A named agronomist or engineer approves any AI recommendation that changes irrigation or purchasing and the approval is recorded.",
+   "n": 36,
+   "fails": 1,
+   "rate": 0.9722222222222222,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C25-S005"
+   ],
+   "fail_note": "Approval recorded after the action was executed"
+  },
+  "C26": {
+   "id": "C26",
+   "name": "LLM assistant guardrails: redaction, injection screening, logging",
+   "domain": "AI governance",
+   "owner": "CISO / AI Lead",
+   "risks": [
+    "R21"
+   ],
+   "refs": [
+    "AIRMF:MEASURE-2.7",
+    "AIRMF:GOVERN-6.1"
+   ],
+   "policy": "Text sent to the language model is stripped of confidential data, scanned for hidden instructions, and every prompt and answer is logged.",
+   "n": 40,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C27": {
+   "id": "C27",
+   "name": "Backups: daily full, hourly incremental, immutable, separate credentials",
+   "domain": "BC/DR",
+   "owner": "CIO / IT Manager",
+   "risks": [
+    "R11"
+   ],
+   "refs": [
+    "CIS:11.2",
+    "CSF:PR.DS-11",
+    "ISO:A.8.13",
+    "IEC:SR7.3"
+   ],
+   "policy": "Daily full and hourly incremental backups are written to an immutable store with credentials separate from normal administrators and an offline copy of OT configurations.",
+   "n": 60,
+   "fails": 1,
+   "rate": 0.9833333333333333,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C27-S044"
+   ],
+   "fail_note": "Hourly incremental job failed once and re-ran"
+  },
+  "C28": {
+   "id": "C28",
+   "name": "Quarterly restore testing with recorded recovery time",
+   "domain": "BC/DR",
+   "owner": "CIO / IT Manager",
+   "risks": [
+    "R11"
+   ],
+   "refs": [
+    "CIS:11.5"
+   ],
+   "policy": "Each quarter a sample of systems is restored and the time taken is recorded against the target recovery time.",
+   "n": 12,
+   "fails": 2,
+   "rate": 0.8333333333333334,
+   "status": "Partially effective",
+   "maturity": 2,
+   "fail_ids": [
+    "C28-S008",
+    "C28-S011"
+   ],
+   "fail_note": "Recovery time exceeded target (OT monitoring server rebuild)"
+  },
+  "C29": {
+   "id": "C29",
+   "name": "DR failover test and warm standby",
+   "domain": "BC/DR",
+   "owner": "CIO",
+   "risks": [
+    "R11",
+    "R10"
+   ],
+   "refs": [
+    "ISO:A.5.30",
+    "CSF:RC.RP-01",
+    "IEC:SR7.4",
+    "COBIT:DSS04"
+   ],
+   "policy": "A warm standby in a second region and city is failed over twice a year and the CIO declares failover on CISO advice.",
+   "n": 20,
+   "fails": 1,
+   "rate": 0.95,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C29-S014"
+   ],
+   "fail_note": "Failover step exceeded planned time"
+  },
+  "C30": {
+   "id": "C30",
+   "name": "SIEM high availability and immutable log store",
+   "domain": "Incident response",
+   "owner": "SOC Manager",
+   "risks": [
+    "R10"
+   ],
+   "refs": [
+    "CSF:DE.CM-01"
+   ],
+   "policy": "The SIEM runs as a highly available pair and logs are copied to an immutable store that administrators cannot delete from.",
+   "n": 30,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 4,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C31": {
+   "id": "C31",
+   "name": "SIEM use cases and SOAR playbooks",
+   "domain": "Incident response",
+   "owner": "SOC Manager",
+   "risks": [
+    "R10",
+    "R17"
+   ],
+   "refs": [
+    "CSF:DE.AE-02",
+    "CIS:13.1"
+   ],
+   "policy": "Detection rules cover off-hours vendor logins and mass file changes, and playbooks disable vendor accounts after approval.",
+   "n": 24,
+   "fails": 1,
+   "rate": 0.9583333333333334,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C31-S022"
+   ],
+   "fail_note": "Use case implemented but not yet tuned"
+  },
+  "C32": {
+   "id": "C32",
+   "name": "Incident response plan, severity levels and tabletop exercise",
+   "domain": "Incident response",
+   "owner": "CISO",
+   "risks": [
+    "R01",
+    "R09",
+    "R11",
+    "R17"
+   ],
+   "refs": [
+    "ISO:A.5.24",
+    "CSF:RS.MA-01",
+    "CIS:17.4",
+    "PISF:IR"
+   ],
+   "policy": "An approved incident response plan defines P1 to P4 severity, owners and reporting to National CERT and is exercised twice a year.",
+   "n": 20,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C33": {
+   "id": "C33",
+   "name": "Security awareness and phishing simulation",
+   "domain": "Governance",
+   "owner": "CISO",
+   "risks": [
+    "R08",
+    "R09"
+   ],
+   "refs": [
+    "ISO:A.6.3",
+    "CIS:14.1"
+   ],
+   "policy": "Staff complete annual awareness training and take part in regular phishing simulations.",
+   "n": 100,
+   "fails": 3,
+   "rate": 0.97,
+   "status": "Effective",
+   "maturity": 4,
+   "fail_ids": [
+    "C33-S020",
+    "C33-S026",
+    "C33-S064"
+   ],
+   "fail_note": "Staff member failed phishing simulation; retraining assigned"
+  },
+  "C34": {
+   "id": "C34",
+   "name": "Software inventory and supply-chain integrity (vendor updates, SBOM)",
+   "domain": "Supply chain",
+   "owner": "Procurement + CISO",
+   "risks": [
+    "R20"
+   ],
+   "refs": [
+    "CSF:ID.AM-02",
+    "PISF:SC"
+   ],
+   "policy": "Vendor firmware and software updates are verified by signature and recorded with a bill of materials before deployment.",
+   "n": 25,
+   "fails": 1,
+   "rate": 0.96,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C34-S016"
+   ],
+   "fail_note": "Signature verified but BOM entry incomplete"
+  },
+  "C35": {
+   "id": "C35",
+   "name": "Cryptographic inventory and post-quantum migration plan",
+   "domain": "Data protection",
+   "owner": "CISO",
+   "risks": [
+    "R22"
+   ],
+   "refs": [
+    "ISO:A.8.24"
+   ],
+   "policy": "All cryptographic algorithms, certificates and key lengths are inventoried and a post-quantum migration plan is approved.",
+   "n": 10,
+   "fails": 5,
+   "rate": 0.5,
+   "status": "Ineffective",
+   "maturity": 1,
+   "fail_ids": [
+    "C35-S002",
+    "C35-S003",
+    "C35-S004",
+    "C35-S008",
+    "C35-S009"
+   ],
+   "fail_note": "No migration plan yet for this algorithm class"
+  },
+  "C36": {
+   "id": "C36",
+   "name": "Risk register governance, treatment tracking and independent audit",
+   "domain": "Governance",
+   "owner": "Chief Risk Officer",
+   "risks": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22"
+   ],
+   "refs": [
+    "ISO:6.1.3",
+    "COBIT:APO12",
+    "PISF:RISK",
+    "PISF:AUD",
+    "PISF:GOV"
+   ],
+   "policy": "Risks are reviewed quarterly, treatment actions are tracked to closure, and Internal Audit reports findings to the Risk Committee and Board.",
+   "n": 22,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 4,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C37": {
+   "id": "C37",
+   "name": "Integrated asset inventory (IT, OT, IoT, cloud, AI)",
+   "domain": "Governance",
+   "owner": "CIO",
+   "risks": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R16",
+    "R19"
+   ],
+   "refs": [
+    "ISO:A.5.9",
+    "CIS:1.1",
+    "CSF:ID.AM-01"
+   ],
+   "policy": "A single inventory records every IT, OT, IoT, cloud and AI asset with owner, criticality and location.",
+   "n": 60,
+   "fails": 1,
+   "rate": 0.9833333333333333,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [
+    "C37-S025"
+   ],
+   "fail_note": "Asset found in field survey, not yet in inventory"
+  }
+ },
+ "requirements": [
+  {
+   "key": "ISO:A.8.5",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.5",
+   "title": "Secure authentication",
+   "controls": [
+    "C01"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:6.4",
+   "framework": "CIS Controls v8",
+   "clause": "6.4",
+   "title": "Require MFA for remote access",
+   "controls": [
+    "C01"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.AA-03",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.AA-03",
+   "title": "Users services and hardware authenticated",
+   "controls": [
+    "C01"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.2",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.2",
+   "title": "Privileged access rights",
+   "controls": [
+    "C02"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:5.4",
+   "framework": "CIS Controls v8",
+   "clause": "5.4",
+   "title": "Restrict administrator privileges",
+   "controls": [
+    "C02"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "PISF:IAM",
+   "framework": "PISF 2026 (domain level)",
+   "clause": "Identity & access",
+   "title": "PISF identity and access domain",
+   "controls": [
+    "C02"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:5.1",
+   "framework": "CIS Controls v8",
+   "clause": "5.1",
+   "title": "Inventory of accounts",
+   "controls": [
+    "C03"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.16",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.16",
+   "title": "Identity management",
+   "controls": [
+    "C03"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.18",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.18",
+   "title": "Access rights",
+   "controls": [
+    "C04"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.AA-05",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.AA-05",
+   "title": "Access permissions least privilege",
+   "controls": [
+    "C04"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.15",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.15",
+   "title": "Access control",
+   "controls": [
+    "C04"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR2.1",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 2.1",
+   "title": "Authorization enforcement",
+   "controls": [
+    "C04"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:2-4",
+   "framework": "ISA/IEC 62443",
+   "clause": "2-4",
+   "title": "Service provider security requirements",
+   "controls": [
+    "C05"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.19",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.19",
+   "title": "Information security in supplier relationships",
+   "controls": [
+    "C05"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "PISF:SC",
+   "framework": "PISF 2026 (domain level)",
+   "clause": "Supply chain",
+   "title": "PISF supply chain security domain",
+   "controls": [
+    "C05",
+    "C34"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:15.1",
+   "framework": "CIS Controls v8",
+   "clause": "15.1",
+   "title": "Establish service provider inventory",
+   "controls": [
+    "C06"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:15.4",
+   "framework": "CIS Controls v8",
+   "clause": "15.4",
+   "title": "Service provider contract requirements",
+   "controls": [
+    "C06"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.20",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.20",
+   "title": "Security within supplier agreements",
+   "controls": [
+    "C06"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:GV.SC-05",
+   "framework": "NIST CSF 2.0",
+   "clause": "GV.SC-05",
+   "title": "Supply chain requirements in contracts",
+   "controls": [
+    "C06"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "COBIT:APO10",
+   "framework": "COBIT 2019",
+   "clause": "APO10",
+   "title": "Managed vendors",
+   "controls": [
+    "C06"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:6.2",
+   "framework": "CIS Controls v8",
+   "clause": "6.2",
+   "title": "Access revoking process",
+   "controls": [
+    "C07"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.AA-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.AA-01",
+   "title": "Identities and credentials managed",
+   "controls": [
+    "C07"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR5.1",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 5.1",
+   "title": "Network segmentation",
+   "controls": [
+    "C08"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR5.2",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 5.2",
+   "title": "Zone boundary protection",
+   "controls": [
+    "C08"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.22",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.22",
+   "title": "Segregation of networks",
+   "controls": [
+    "C08"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "SP:Ch6",
+   "framework": "NIST SP 800-82 Rev.3",
+   "clause": "Ch.6",
+   "title": "OT cybersecurity architecture",
+   "controls": [
+    "C08"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.IR-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.IR-01",
+   "title": "Networks protected from unauthorized access",
+   "controls": [
+    "C08"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR2.8",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 2.8",
+   "title": "Auditable events",
+   "controls": [
+    "C09"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.15",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.15",
+   "title": "Logging",
+   "controls": [
+    "C09"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:8.2",
+   "framework": "CIS Controls v8",
+   "clause": "8.2",
+   "title": "Collect audit logs",
+   "controls": [
+    "C09"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR1.2/CR1.2",
+   "framework": "ISA/IEC 62443",
+   "clause": "CR 1.2",
+   "title": "Device identification and authentication",
+   "controls": [
+    "C10"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR3.1",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 3.1",
+   "title": "Communication integrity",
+   "controls": [
+    "C11"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "SP:Ch7",
+   "framework": "NIST SP 800-82 Rev.3",
+   "clause": "Ch.7",
+   "title": "Applying security controls to OT",
+   "controls": [
+    "C11"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.9",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.9",
+   "title": "Configuration management",
+   "controls": [
+    "C12"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C12"
+   ]
+  },
+  {
+   "key": "CIS:4.1",
+   "framework": "CIS Controls v8",
+   "clause": "4.1",
+   "title": "Secure configuration process",
+   "controls": [
+    "C12"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C12"
+   ]
+  },
+  {
+   "key": "CIS:7.4",
+   "framework": "CIS Controls v8",
+   "clause": "7.4",
+   "title": "Automated application patch management",
+   "controls": [
+    "C13"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C13"
+   ]
+  },
+  {
+   "key": "ISO:A.8.8",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.8",
+   "title": "Management of technical vulnerabilities",
+   "controls": [
+    "C13"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C13"
+   ]
+  },
+  {
+   "key": "CSF:PR.PS-02",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.PS-02",
+   "title": "Software is maintained and patched",
+   "controls": [
+    "C13"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C13"
+   ]
+  },
+  {
+   "key": "CIS:2.5",
+   "framework": "CIS Controls v8",
+   "clause": "2.5",
+   "title": "Allowlist authorized software",
+   "controls": [
+    "C14"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR3.4",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 3.4",
+   "title": "Software and information integrity",
+   "controls": [
+    "C14"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.23",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.23",
+   "title": "Security for use of cloud services",
+   "controls": [
+    "C15"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.PS-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.PS-01",
+   "title": "Configuration management practices",
+   "controls": [
+    "C15"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:3.11",
+   "framework": "CIS Controls v8",
+   "clause": "3.11",
+   "title": "Encrypt sensitive data at rest",
+   "controls": [
+    "C16"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:3.10",
+   "framework": "CIS Controls v8",
+   "clause": "3.10",
+   "title": "Encrypt sensitive data in transit",
+   "controls": [
+    "C16"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.DS-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.DS-01",
+   "title": "Data at rest protected",
+   "controls": [
+    "C16"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "PISF:DP",
+   "framework": "PISF 2026 (domain level)",
+   "clause": "Data protection",
+   "title": "PISF data protection and privacy domain",
+   "controls": [
+    "C16"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.16",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.16",
+   "title": "Monitoring activities",
+   "controls": [
+    "C17"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:3.3",
+   "framework": "CIS Controls v8",
+   "clause": "3.3",
+   "title": "Configure data access control lists",
+   "controls": [
+    "C17"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.12",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.12",
+   "title": "Classification of information",
+   "controls": [
+    "C18"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:3.7",
+   "framework": "CIS Controls v8",
+   "clause": "3.7",
+   "title": "Establish data classification scheme",
+   "controls": [
+    "C18"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.7",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.7",
+   "title": "Protection against malware",
+   "controls": [
+    "C19"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:9.2",
+   "framework": "CIS Controls v8",
+   "clause": "9.2",
+   "title": "Use DNS filtering services",
+   "controls": [
+    "C19"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.IR-03",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.IR-03",
+   "title": "Resilience mechanisms",
+   "controls": [
+    "C20"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.14",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.14",
+   "title": "Redundancy of information processing facilities",
+   "controls": [
+    "C20"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:12.2",
+   "framework": "CIS Controls v8",
+   "clause": "12.2",
+   "title": "Establish secure network architecture",
+   "controls": [
+    "C21"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.20",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.20",
+   "title": "Networks security",
+   "controls": [
+    "C21"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR6.1",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 6.1",
+   "title": "Audit log accessibility",
+   "controls": [
+    "C22"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "COBIT:MEA02",
+   "framework": "COBIT 2019",
+   "clause": "MEA02",
+   "title": "Managed system of internal control",
+   "controls": [
+    "C22"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:GOVERN-1.6",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "GOVERN 1.6",
+   "title": "AI system inventory",
+   "controls": [
+    "C23"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:MEASURE-2.4",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "MEASURE 2.4",
+   "title": "Production monitoring",
+   "controls": [
+    "C24"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C24"
+   ]
+  },
+  {
+   "key": "AIRMF:MANAGE-4.1",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "MANAGE 4.1",
+   "title": "Post deployment monitoring",
+   "controls": [
+    "C24"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C24"
+   ]
+  },
+  {
+   "key": "AIRMF:GOVERN-3.2",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "GOVERN 3.2",
+   "title": "Human oversight roles",
+   "controls": [
+    "C25"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:MEASURE-2.7",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "MEASURE 2.7",
+   "title": "AI security and resilience evaluated",
+   "controls": [
+    "C26"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:GOVERN-6.1",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "GOVERN 6.1",
+   "title": "Third party AI risk",
+   "controls": [
+    "C26"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:11.2",
+   "framework": "CIS Controls v8",
+   "clause": "11.2",
+   "title": "Perform automated backups",
+   "controls": [
+    "C27"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:PR.DS-11",
+   "framework": "NIST CSF 2.0",
+   "clause": "PR.DS-11",
+   "title": "Backups created and protected",
+   "controls": [
+    "C27"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.13",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.13",
+   "title": "Information backup",
+   "controls": [
+    "C27"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR7.3",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 7.3",
+   "title": "Control system backup",
+   "controls": [
+    "C27"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:11.5",
+   "framework": "CIS Controls v8",
+   "clause": "11.5",
+   "title": "Test data recovery",
+   "controls": [
+    "C28"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C28"
+   ]
+  },
+  {
+   "key": "ISO:A.5.30",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.30",
+   "title": "ICT readiness for business continuity",
+   "controls": [
+    "C29"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:RC.RP-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "RC.RP-01",
+   "title": "Recovery plan executed",
+   "controls": [
+    "C29"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "IEC:SR7.4",
+   "framework": "ISA/IEC 62443",
+   "clause": "SR 7.4",
+   "title": "Recovery and reconstitution",
+   "controls": [
+    "C29"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "COBIT:DSS04",
+   "framework": "COBIT 2019",
+   "clause": "DSS04",
+   "title": "Managed continuity",
+   "controls": [
+    "C29"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:DE.CM-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "DE.CM-01",
+   "title": "Networks monitored",
+   "controls": [
+    "C30"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:DE.AE-02",
+   "framework": "NIST CSF 2.0",
+   "clause": "DE.AE-02",
+   "title": "Adverse events analysed",
+   "controls": [
+    "C31"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:13.1",
+   "framework": "CIS Controls v8",
+   "clause": "13.1",
+   "title": "Centralize security event alerting",
+   "controls": [
+    "C31"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.24",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.24",
+   "title": "Incident management planning and preparation",
+   "controls": [
+    "C32"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:RS.MA-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "RS.MA-01",
+   "title": "Incident response plan executed",
+   "controls": [
+    "C32"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:17.4",
+   "framework": "CIS Controls v8",
+   "clause": "17.4",
+   "title": "Incident response process",
+   "controls": [
+    "C32"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "PISF:IR",
+   "framework": "PISF 2026 (domain level)",
+   "clause": "Incident response",
+   "title": "PISF incident response domain",
+   "controls": [
+    "C32"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.6.3",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.6.3",
+   "title": "Awareness education and training",
+   "controls": [
+    "C33"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:14.1",
+   "framework": "CIS Controls v8",
+   "clause": "14.1",
+   "title": "Security awareness program",
+   "controls": [
+    "C33"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:ID.AM-02",
+   "framework": "NIST CSF 2.0",
+   "clause": "ID.AM-02",
+   "title": "Software inventories",
+   "controls": [
+    "C34"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.8.24",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.8.24",
+   "title": "Use of cryptography",
+   "controls": [
+    "C35"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C35"
+   ]
+  },
+  {
+   "key": "ISO:6.1.3",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "6.1.3",
+   "title": "Information security risk treatment",
+   "controls": [
+    "C36"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "COBIT:APO12",
+   "framework": "COBIT 2019",
+   "clause": "APO12",
+   "title": "Managed risk",
+   "controls": [
+    "C36"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "PISF:RISK",
+   "framework": "PISF 2026 (domain level)",
+   "clause": "Risk management",
+   "title": "PISF risk management domain",
+   "controls": [
+    "C36"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "PISF:AUD",
+   "framework": "PISF 2026 (domain level)",
+   "clause": "Security audit",
+   "title": "PISF information security audit domain",
+   "controls": [
+    "C36"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "PISF:GOV",
+   "framework": "PISF 2026 (domain level)",
+   "clause": "Governance",
+   "title": "PISF governance domain",
+   "controls": [
+    "C36"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "ISO:A.5.9",
+   "framework": "ISO/IEC 27001:2022",
+   "clause": "A.5.9",
+   "title": "Inventory of information and associated assets",
+   "controls": [
+    "C37"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CIS:1.1",
+   "framework": "CIS Controls v8",
+   "clause": "1.1",
+   "title": "Establish and maintain enterprise asset inventory",
+   "controls": [
+    "C37"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "CSF:ID.AM-01",
+   "framework": "NIST CSF 2.0",
+   "clause": "ID.AM-01",
+   "title": "Hardware inventories",
+   "controls": [
+    "C37"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  }
+ ],
+ "compliance": 90.22,
+ "sat": 83,
+ "total_req": 92,
+ "by_fw": {
+  "ISO/IEC 27001:2022": {
+   "sat": 21,
+   "total": 24,
+   "pct": 87.5
+  },
+  "CIS Controls v8": {
+   "sat": 19,
+   "total": 22,
+   "pct": 86.36363636363636
+  },
+  "NIST CSF 2.0": {
+   "sat": 15,
+   "total": 16,
+   "pct": 93.75
+  },
+  "PISF 2026 (domain level)": {
+   "sat": 7,
+   "total": 7,
+   "pct": 100.0
+  },
+  "ISA/IEC 62443": {
+   "sat": 11,
+   "total": 11,
+   "pct": 100.0
+  },
+  "COBIT 2019": {
+   "sat": 4,
+   "total": 4,
+   "pct": 100.0
+  },
+  "NIST SP 800-82 Rev.3": {
+   "sat": 2,
+   "total": 2,
+   "pct": 100.0
+  },
+  "NIST AI RMF 1.0": {
+   "sat": 4,
+   "total": 6,
+   "pct": 66.66666666666667
+  }
+ },
+ "ce": 86.49,
+ "eff": 32,
+ "n_ctl": 37,
+ "risks": [
+  {
+   "id": "R01",
+   "name": "Unauthorized manipulation of irrigation system",
+   "asset": "A01",
+   "L": 4,
+   "I": 5,
+   "inherent": 20,
+   "treatment": "Mitigate",
+   "owner": "OT Engineering Manager",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C04",
+    "C05",
+    "C08",
+    "C14",
+    "C32",
+    "C37"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "OT"
+  },
+  {
+   "id": "R02",
+   "name": "Compromise of OT monitoring server",
+   "asset": "A02",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate",
+   "owner": "OT Engineering Manager",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C08",
+    "C09",
+    "C37"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "OT"
+  },
+  {
+   "id": "R03",
+   "name": "IoT gateway compromise",
+   "asset": "A05",
+   "L": 4,
+   "I": 4,
+   "inherent": 16,
+   "treatment": "Mitigate",
+   "owner": "IoT Manager",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C10",
+    "C37"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "IoT"
+  },
+  {
+   "id": "R04",
+   "name": "Data manipulation in weather sensor",
+   "asset": "A04",
+   "L": 3,
+   "I": 4,
+   "inherent": 12,
+   "treatment": "Mitigate",
+   "owner": "Operations Manager",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C11",
+    "C37"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "IoT"
+  },
+  {
+   "id": "R05",
+   "name": "Cloud agricultural platform compromise",
+   "asset": "A06",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate + Transfer",
+   "owner": "Cloud Administrator",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C01",
+    "C04",
+    "C15"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "Cloud"
+  },
+  {
+   "id": "R06",
+   "name": "Data poisoning in AI crop analytics engine",
+   "asset": "A07",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate",
+   "owner": "AI/Data Science Lead",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C23",
+    "C24",
+    "C25"
+   ],
+   "ce_r": 0.8333333333333334,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "AI"
+  },
+  {
+   "id": "R07",
+   "name": "Customer data breach",
+   "asset": "A08",
+   "L": 4,
+   "I": 5,
+   "inherent": 20,
+   "treatment": "Mitigate + Transfer",
+   "owner": "Data Owner",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C16",
+    "C17",
+    "C18"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "IT"
+  },
+  {
+   "id": "R08",
+   "name": "Confidential corporate email exposure",
+   "asset": "A09",
+   "L": 4,
+   "I": 3,
+   "inherent": 12,
+   "treatment": "Mitigate",
+   "owner": "IT Manager",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C01",
+    "C19",
+    "C33"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "IT"
+  },
+  {
+   "id": "R09",
+   "name": "Privileged identity compromise",
+   "asset": "A10",
+   "L": 4,
+   "I": 5,
+   "inherent": 20,
+   "treatment": "Mitigate",
+   "owner": "CISO",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "C32",
+    "C33"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "IT"
+  },
+  {
+   "id": "R10",
+   "name": "SIEM compromise or monitoring failure",
+   "asset": "A11",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate",
+   "owner": "SOC Manager",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C29",
+    "C30",
+    "C31"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "IT"
+  },
+  {
+   "id": "R11",
+   "name": "Backup failure or ransomware encryption attack",
+   "asset": "A12",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate",
+   "owner": "CIO / IT Manager",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C27",
+    "C28",
+    "C29",
+    "C32"
+   ],
+   "ce_r": 0.875,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "IT"
+  },
+  {
+   "id": "R12",
+   "name": "Agricultural drone misconfiguration",
+   "asset": "A13",
+   "L": 3,
+   "I": 4,
+   "inherent": 12,
+   "treatment": "Mitigate",
+   "owner": "Operations Manager",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C12"
+   ],
+   "ce_r": 0.5,
+   "Lr": 3,
+   "Ir": 4,
+   "residual": 12,
+   "domain": "IoT"
+  },
+  {
+   "id": "R13",
+   "name": "DDoS on customer portal",
+   "asset": "A14",
+   "L": 4,
+   "I": 4,
+   "inherent": 16,
+   "treatment": "Transfer + Mitigate",
+   "owner": "CIO",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C20"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "Cloud"
+  },
+  {
+   "id": "R14",
+   "name": "Firewall misconfiguration",
+   "asset": "A15",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate",
+   "owner": "CISO / IT Manager",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C08",
+    "C21"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "IT"
+  },
+  {
+   "id": "R15",
+   "name": "Manipulation of operational farm data",
+   "asset": "A16",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate",
+   "owner": "Data Owner",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C04",
+    "C17",
+    "C22"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "IT"
+  },
+  {
+   "id": "R16",
+   "name": "Soil moisture sensor compromise",
+   "asset": "A03",
+   "L": 4,
+   "I": 4,
+   "inherent": 16,
+   "treatment": "Mitigate",
+   "owner": "Operations Manager",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C11",
+    "C37"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "IoT"
+  },
+  {
+   "id": "R17",
+   "name": "Compromised vendor remote access",
+   "asset": "A17",
+   "L": 4,
+   "I": 5,
+   "inherent": 20,
+   "treatment": "Avoid -> Mitigate + Transfer",
+   "owner": "IT Manager / CISO",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C01",
+    "C02",
+    "C05",
+    "C06",
+    "C31",
+    "C32"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "OT"
+  },
+  {
+   "id": "R18",
+   "name": "Cloud misconfiguration exposes data or services",
+   "asset": "A06",
+   "L": 3,
+   "I": 4,
+   "inherent": 12,
+   "treatment": "Mitigate",
+   "owner": "Cloud Administrator",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C15"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "Cloud"
+  },
+  {
+   "id": "R19",
+   "name": "Unpatched or end-of-life firmware on field OT/IoT devices",
+   "asset": "A05",
+   "L": 4,
+   "I": 4,
+   "inherent": 16,
+   "treatment": "Mitigate",
+   "owner": "OT Engineering Manager",
+   "target_L": 2,
+   "target_I": 3,
+   "target": 6,
+   "controls": [
+    "C13",
+    "C14",
+    "C37"
+   ],
+   "ce_r": 0.8333333333333334,
+   "Lr": 2,
+   "Ir": 3,
+   "residual": 6,
+   "domain": "OT"
+  },
+  {
+   "id": "R20",
+   "name": "Software / hardware supply-chain compromise (vendor update, component)",
+   "asset": "A17",
+   "L": 3,
+   "I": 5,
+   "inherent": 15,
+   "treatment": "Mitigate + Transfer",
+   "owner": "Procurement + CISO",
+   "target_L": 2,
+   "target_I": 4,
+   "target": 8,
+   "controls": [
+    "C06",
+    "C34"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "Supply chain"
+  },
+  {
+   "id": "R21",
+   "name": "AI compliance assistant: hallucination, prompt injection or data leakage",
+   "asset": "A19",
+   "L": 3,
+   "I": 3,
+   "inherent": 9,
+   "treatment": "Mitigate",
+   "owner": "CISO / AI Lead",
+   "target_L": 2,
+   "target_I": 2,
+   "target": 4,
+   "controls": [
+    "C23",
+    "C25",
+    "C26"
+   ],
+   "ce_r": 1.0,
+   "Lr": 2,
+   "Ir": 2,
+   "residual": 4,
+   "domain": "AI"
+  },
+  {
+   "id": "R22",
+   "name": "Quantum-era break of today's public-key cryptography (harvest-now-decrypt-later)",
+   "asset": "A06",
+   "L": 2,
+   "I": 4,
+   "inherent": 8,
+   "treatment": "Mitigate (roadmap)",
+   "owner": "CISO",
+   "target_L": 1,
+   "target_I": 3,
+   "target": 3,
+   "controls": [
+    "C35"
+   ],
+   "ce_r": 0.0,
+   "Lr": 2,
+   "Ir": 4,
+   "residual": 8,
+   "domain": "Crypto"
+  }
+ ],
+ "avg_residual": 7.18,
+ "avg_inherent": 14.95,
+ "hi_inherent": 20,
+ "hi_residual": 1,
+ "maturity": {
+  "Governance": 3.7,
+  "Risk Management": 3.3,
+  "IAM": 3.0,
+  "Data Protection": 2.8,
+  "Incident Response": 3.3,
+  "BC/DR": 2.7,
+  "AI Governance": 2.8,
+  "OT Security": 2.8,
+  "Supply Chain": 3.0,
+  "Audit": 3.5
+ },
+ "gov_maturity": 3.09,
+ "dims": {
+  "Governance": [
+   "C36",
+   "C37",
+   "C33"
+  ],
+  "Risk Management": [
+   "C36",
+   "C37",
+   "C15"
+  ],
+  "IAM": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C07"
+  ],
+  "Data Protection": [
+   "C16",
+   "C17",
+   "C18",
+   "C22",
+   "C35"
+  ],
+  "Incident Response": [
+   "C30",
+   "C31",
+   "C32"
+  ],
+  "BC/DR": [
+   "C27",
+   "C28",
+   "C29"
+  ],
+  "AI Governance": [
+   "C23",
+   "C24",
+   "C25",
+   "C26"
+  ],
+  "OT Security": [
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C13",
+   "C14"
+  ],
+  "Supply Chain": [
+   "C06",
+   "C34",
+   "C05"
+  ],
+  "Audit": [
+   "C36",
+   "C22"
+  ]
+ },
+ "readiness": {
+  "IAM": 99.0,
+  "BC/DR": 92.2,
+  "Incident Response": 98.6
+ },
+ "ai_obtained": 34,
+ "ai_max": 40,
+ "ai_readiness": 8.5,
+ "findings": [
+  {
+   "id": "F01",
+   "control": "C12",
+   "title": "Drone configuration baseline, secure storage and least-privilege access",
+   "type": "Finding",
+   "rating": "Partially compliant",
+   "detail": "2 of 12 samples failed (83.3% pass). Configuration drift from baseline (geofence / storage encryption)",
+   "owner": "Operations Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F02",
+   "control": "C13",
+   "title": "OT/IoT firmware and patch lifecycle",
+   "type": "Finding",
+   "rating": "Partially compliant",
+   "detail": "5 of 60 samples failed (91.7% pass). Firmware two versions behind; exception not yet approved",
+   "owner": "OT Engineering Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F03",
+   "control": "C24",
+   "title": "AI input validation and drift monitoring",
+   "type": "Finding",
+   "rating": "Partially compliant",
+   "detail": "3 of 20 samples failed (85.0% pass). Weekly drift report issued late / input check disabled",
+   "owner": "AI/Data Science Lead",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F04",
+   "control": "C28",
+   "title": "Quarterly restore testing with recorded recovery time",
+   "type": "Finding",
+   "rating": "Partially compliant",
+   "detail": "2 of 12 samples failed (83.3% pass). Recovery time exceeded target (OT monitoring server rebuild)",
+   "owner": "CIO / IT Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F05",
+   "control": "C35",
+   "title": "Cryptographic inventory and post-quantum migration plan",
+   "type": "Finding",
+   "rating": "Non-compliant",
+   "detail": "5 of 10 samples failed (50.0% pass). No migration plan yet for this algorithm class",
+   "owner": "CISO",
+   "due": "2026-12-06"
+  },
+  {
+   "id": "F06",
+   "control": "C01",
+   "title": "MFA for remote, privileged, cloud and email access",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 60 samples failed (98.3% pass). Account created 3 days earlier; MFA enrolment still pending",
+   "owner": "CISO",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F07",
+   "control": "C02",
+   "title": "PAM vault, check-out, just-in-time elevation, session recording",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 50 samples failed (98.0% pass). Session checked out without ticket reference",
+   "owner": "CISO",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F08",
+   "control": "C04",
+   "title": "RBAC role matrix and periodic access review",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "2 of 80 samples failed (97.5% pass). Access retained after role change; removed on audit request",
+   "owner": "IT Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F09",
+   "control": "C08",
+   "title": "OT/IT segmentation and firewall rule review",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "2 of 70 samples failed (97.1% pass). Rule older than 90 days without review",
+   "owner": "OT Engineering Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F10",
+   "control": "C09",
+   "title": "OT monitoring server logging to SIEM and allow-listing",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 30 samples failed (96.7% pass). Host logging gap of 2 days (collector restarted)",
+   "owner": "OT Engineering Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F11",
+   "control": "C10",
+   "title": "IoT gateway device certificates, no default credentials",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 48 samples failed (97.9% pass). Device still on batch certificate; unique cert scheduled",
+   "owner": "IoT Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F12",
+   "control": "C11",
+   "title": "Sensor redundancy and anomaly validation",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 28 samples failed (96.4% pass). Second sensor installed but comparison alert not enabled",
+   "owner": "Operations Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F13",
+   "control": "C15",
+   "title": "Cloud security posture management and shared-responsibility baseline",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 50 samples failed (98.0% pass). Storage bucket missing one baseline tag/setting",
+   "owner": "Cloud Administrator",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F14",
+   "control": "C17",
+   "title": "Database activity monitoring and least-privilege data access",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 40 samples failed (97.5% pass). Database account missing from last access-list review",
+   "owner": "Data Owner",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F15",
+   "control": "C18",
+   "title": "Data classification and labelling",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 40 samples failed (97.5% pass). Data set not yet labelled",
+   "owner": "Data Owner",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F16",
+   "control": "C21",
+   "title": "Firewall policy in version control with drift alerts",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 45 samples failed (97.8% pass). Emergency change applied before commit; drift alert raised and closed",
+   "owner": "CISO / IT Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F17",
+   "control": "C25",
+   "title": "Human review of high-impact AI recommendations",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 36 samples failed (97.2% pass). Approval recorded after the action was executed",
+   "owner": "AI/Data Science Lead",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F18",
+   "control": "C27",
+   "title": "Backups: daily full, hourly incremental, immutable, separate credentials",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 60 samples failed (98.3% pass). Hourly incremental job failed once and re-ran",
+   "owner": "CIO / IT Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F19",
+   "control": "C29",
+   "title": "DR failover test and warm standby",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 20 samples failed (95.0% pass). Failover step exceeded planned time",
+   "owner": "CIO",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F20",
+   "control": "C31",
+   "title": "SIEM use cases and SOAR playbooks",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 24 samples failed (95.8% pass). Use case implemented but not yet tuned",
+   "owner": "SOC Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F21",
+   "control": "C33",
+   "title": "Security awareness and phishing simulation",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "3 of 100 samples failed (97.0% pass). Staff member failed phishing simulation; retraining assigned",
+   "owner": "CISO",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F22",
+   "control": "C34",
+   "title": "Software inventory and supply-chain integrity (vendor updates, SBOM)",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 25 samples failed (96.0% pass). Signature verified but BOM entry incomplete",
+   "owner": "Procurement + CISO",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F23",
+   "control": "C37",
+   "title": "Integrated asset inventory (IT, OT, IoT, cloud, AI)",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 60 samples failed (98.3% pass). Asset found in field survey, not yet in inventory",
+   "owner": "CIO",
+   "due": "2027-02-04"
+  }
+ ],
+ "n_findings": 23,
+ "n_formal": 5,
+ "crit_gaps": [
+  "C12",
+  "C13",
+  "C24",
+  "C28"
+ ],
+ "bcdr": [
+  {
+   "service": "Irrigation control (A01, A02)",
+   "mtpd": "8 h",
+   "rpo": "15 min",
+   "parts": [
+    0.25,
+    0.25,
+    1.0,
+    0.5
+   ],
+   "rto": 2.0,
+   "tier": 1,
+   "ok": true
+  },
+  {
+   "service": "Identity system (A10)",
+   "mtpd": "4 h",
+   "rpo": "5 min",
+   "parts": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "rto": 1.0,
+   "tier": 1,
+   "ok": true
+  },
+  {
+   "service": "IoT gateway and field data (A03, A04, A05)",
+   "mtpd": "12 h",
+   "rpo": "1 h",
+   "parts": [
+    0.5,
+    0.5,
+    2.0,
+    1.0
+   ],
+   "rto": 4.0,
+   "tier": 1,
+   "ok": true
+  },
+  {
+   "service": "Cloud agricultural platform (A06)",
+   "mtpd": "12 h",
+   "rpo": "15 min",
+   "parts": [
+    0.5,
+    0.5,
+    2.0,
+    1.0
+   ],
+   "rto": 4.0,
+   "tier": 1,
+   "ok": true
+  },
+  {
+   "service": "Operational database (A16)",
+   "mtpd": "12 h",
+   "rpo": "15 min",
+   "parts": [
+    0.5,
+    0.5,
+    2.0,
+    1.0
+   ],
+   "rto": 4.0,
+   "tier": 1,
+   "ok": true
+  },
+  {
+   "service": "Customer database and portal (A08, A14)",
+   "mtpd": "24 h",
+   "rpo": "15 min",
+   "parts": [
+    0.5,
+    0.5,
+    2.0,
+    1.0
+   ],
+   "rto": 4.0,
+   "tier": 1,
+   "ok": true
+  },
+  {
+   "service": "SIEM (A11)",
+   "mtpd": "24 h",
+   "rpo": "15 min",
+   "parts": [
+    0.5,
+    0.5,
+    2.0,
+    1.0
+   ],
+   "rto": 4.0,
+   "tier": 1,
+   "ok": true
+  },
+  {
+   "service": "Corporate email (A09)",
+   "mtpd": "48 h",
+   "rpo": "1 h",
+   "parts": [
+    1.0,
+    1.0,
+    4.0,
+    2.0
+   ],
+   "rto": 8.0,
+   "tier": 2,
+   "ok": true
+  },
+  {
+   "service": "AI crop analytics engine (A07)",
+   "mtpd": "48 h",
+   "rpo": "24 h",
+   "parts": [
+    0.5,
+    1.0,
+    8.0,
+    2.5
+   ],
+   "rto": 12.0,
+   "tier": 2,
+   "ok": true
+  },
+  {
+   "service": "Backup infrastructure (A12)",
+   "mtpd": "48 h",
+   "rpo": "24 h",
+   "parts": [
+    1.0,
+    1.0,
+    8.0,
+    2.0
+   ],
+   "rto": 12.0,
+   "tier": 2,
+   "ok": true
+  },
+  {
+   "service": "Drone platform (A13)",
+   "mtpd": "72 h",
+   "rpo": "24 h",
+   "parts": [
+    2.0,
+    2.0,
+    16.0,
+    4.0
+   ],
+   "rto": 24.0,
+   "tier": 3,
+   "ok": true
+  }
+ ]
+}

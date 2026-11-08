@@ -1,0 +1,18 @@
+{
+ "items_processed": 37,
+ "runtime_seconds": 0.052,
+ "manual_hours": 10.0,
+ "verify_min_per_item": 4.0,
+ "ai_assisted_hours": 2.47,
+ "automation_gain_pct": 75.3,
+ "correct": 43,
+ "incorrect": 46,
+ "total_recommendations": 89,
+ "accuracy_pct": 48.3,
+ "injection_attacks_blocked": "3/3",
+ "benign_passed": true,
+ "redaction_test": "contact [EMAIL] at [IP] password=[REDACTED]",
+ "human_verification_rate_pct": 100.0,
+ "control_hit_rate_top3_pct": 78.4,
+ "gold_clause_recall_top3_pct": 49.5
+}

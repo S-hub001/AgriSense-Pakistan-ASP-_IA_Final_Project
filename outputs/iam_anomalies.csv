@@ -1,0 +1,7 @@
+sample_id,user,target,duration_h,reasons
+C02-S001,admin8,backup vault,3.5,duration z>1.5
+C02-S014,admin5,backup vault,3.5,duration z>1.5
+C02-S015,admin7,backup vault,3.6,duration z>1.5
+C02-S033,admin9,backup vault,0.4,no change ticket
+C02-S043,admin5,OT jump host,3.3,duration z>1.5
+C02-S044,admin1,OT jump host,3.4,duration z>1.5

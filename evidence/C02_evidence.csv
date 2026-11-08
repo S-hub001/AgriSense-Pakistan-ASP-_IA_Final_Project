@@ -1,0 +1,51 @@
+sample_id,sample_unit,check,owner,date_tested,tester,user,target,duration_h,ticket,result,note
+C02-S001,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-03,Internal Audit,admin8,backup vault,3.5,CHG-4000,PASS,Check satisfied
+C02-S002,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-23,Internal Audit,admin7,backup vault,2.1,CHG-4001,PASS,Check satisfied
+C02-S003,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-15,Internal Audit,admin4,cloud console,3.2,CHG-4002,PASS,Check satisfied
+C02-S004,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-31,Internal Audit,admin2,backup vault,1.9,CHG-4003,PASS,Check satisfied
+C02-S005,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-30,Internal Audit,admin4,OT jump host,2.5,CHG-4004,PASS,Check satisfied
+C02-S006,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-29,Internal Audit,admin8,SIEM,2.3,CHG-4005,PASS,Check satisfied
+C02-S007,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-05,Internal Audit,admin5,backup vault,3.1,CHG-4006,PASS,Check satisfied
+C02-S008,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-27,Internal Audit,admin7,cloud console,1.3,CHG-4007,PASS,Check satisfied
+C02-S009,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-23,Internal Audit,admin1,OT jump host,0.8,CHG-4008,PASS,Check satisfied
+C02-S010,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-03,Internal Audit,admin8,backup vault,1.6,CHG-4009,PASS,Check satisfied
+C02-S011,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-21,Internal Audit,admin5,backup vault,1.9,CHG-4010,PASS,Check satisfied
+C02-S012,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-30,Internal Audit,admin7,OT jump host,3.2,CHG-4011,PASS,Check satisfied
+C02-S013,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-25,Internal Audit,admin8,OT jump host,1.8,CHG-4012,PASS,Check satisfied
+C02-S014,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-31,Internal Audit,admin5,backup vault,3.5,CHG-4013,PASS,Check satisfied
+C02-S015,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-20,Internal Audit,admin7,backup vault,3.6,CHG-4014,PASS,Check satisfied
+C02-S016,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-04,Internal Audit,admin5,backup vault,1.6,CHG-4015,PASS,Check satisfied
+C02-S017,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-21,Internal Audit,admin7,cloud console,1.9,CHG-4016,PASS,Check satisfied
+C02-S018,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-15,Internal Audit,admin2,OT jump host,1.9,CHG-4017,PASS,Check satisfied
+C02-S019,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-01,Internal Audit,admin2,cloud console,1.2,CHG-4018,PASS,Check satisfied
+C02-S020,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-03,Internal Audit,admin1,SIEM,2.6,CHG-4019,PASS,Check satisfied
+C02-S021,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-04,Internal Audit,admin6,cloud console,0.3,CHG-4020,PASS,Check satisfied
+C02-S022,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-05,Internal Audit,admin8,cloud console,2.2,CHG-4021,PASS,Check satisfied
+C02-S023,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-30,Internal Audit,admin3,SIEM,0.6,CHG-4022,PASS,Check satisfied
+C02-S024,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-05,Internal Audit,admin3,cloud console,3.0,CHG-4023,PASS,Check satisfied
+C02-S025,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-02,Internal Audit,admin5,backup vault,1.7,CHG-4024,PASS,Check satisfied
+C02-S026,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-19,Internal Audit,admin9,cloud console,1.6,CHG-4025,PASS,Check satisfied
+C02-S027,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-18,Internal Audit,admin7,OT jump host,0.5,CHG-4026,PASS,Check satisfied
+C02-S028,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-26,Internal Audit,admin6,OT jump host,0.4,CHG-4027,PASS,Check satisfied
+C02-S029,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-30,Internal Audit,admin6,SIEM,1.9,CHG-4028,PASS,Check satisfied
+C02-S030,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-18,Internal Audit,admin8,backup vault,2.3,CHG-4029,PASS,Check satisfied
+C02-S031,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-20,Internal Audit,admin3,cloud console,1.8,CHG-4030,PASS,Check satisfied
+C02-S032,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-25,Internal Audit,admin8,cloud console,2.7,CHG-4031,PASS,Check satisfied
+C02-S033,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-17,Internal Audit,admin9,backup vault,0.4,,FAIL,Session checked out without ticket reference
+C02-S034,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-04,Internal Audit,admin3,OT jump host,2.6,CHG-4033,PASS,Check satisfied
+C02-S035,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-16,Internal Audit,admin8,cloud console,2.0,CHG-4034,PASS,Check satisfied
+C02-S036,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-05,Internal Audit,admin1,cloud console,2.6,CHG-4035,PASS,Check satisfied
+C02-S037,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-21,Internal Audit,admin9,cloud console,0.9,CHG-4036,PASS,Check satisfied
+C02-S038,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-20,Internal Audit,admin7,SIEM,1.8,CHG-4037,PASS,Check satisfied
+C02-S039,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-28,Internal Audit,admin2,backup vault,1.4,CHG-4038,PASS,Check satisfied
+C02-S040,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-26,Internal Audit,admin3,SIEM,1.9,CHG-4039,PASS,Check satisfied
+C02-S041,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-28,Internal Audit,admin5,backup vault,0.9,CHG-4040,PASS,Check satisfied
+C02-S042,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-31,Internal Audit,admin8,backup vault,0.7,CHG-4041,PASS,Check satisfied
+C02-S043,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-31,Internal Audit,admin5,OT jump host,3.3,CHG-4042,PASS,Check satisfied
+C02-S044,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-22,Internal Audit,admin1,OT jump host,3.4,CHG-4043,PASS,Check satisfied
+C02-S045,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-04,Internal Audit,admin6,backup vault,2.2,CHG-4044,PASS,Check satisfied
+C02-S046,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-05,Internal Audit,admin3,OT jump host,1.5,CHG-4045,PASS,Check satisfied
+C02-S047,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-20,Internal Audit,admin6,cloud console,0.7,CHG-4046,PASS,Check satisfied
+C02-S048,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-23,Internal Audit,admin9,cloud console,2.3,CHG-4047,PASS,Check satisfied
+C02-S049,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-11-02,Internal Audit,admin5,cloud console,0.7,CHG-4048,PASS,Check satisfied
+C02-S050,privileged session,"checked out from vault, ticket attached, recorded",CISO,2026-10-23,Internal Audit,admin2,backup vault,0.9,CHG-4049,PASS,Check satisfied

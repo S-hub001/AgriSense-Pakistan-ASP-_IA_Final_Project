@@ -1,0 +1,64 @@
+# Sigma-style detection rules for ASP (SIEM use cases referenced by control C31 and the A3 incident scenario).
+title: Off-hours vendor login through OT jump host
+id: asp-001
+status: stable
+description: Detects a vendor account logging in to the OT jump host outside the approved window or from an unknown location (A3 scenario T+0:00 to T+0:40).
+logsource: {product: ot_jump_host, service: authentication}
+detection:
+  selection: {account_group: vendors, event: login_success}
+  outside_window: {approved_window: false}
+  unknown_geo: {source_country|not: [PK]}
+  condition: selection and (outside_window or unknown_geo)
+level: high
+tags: [R17, R01, C05, C31]
+---
+title: Irrigation schedule written outside approved task
+id: asp-002
+description: Write to irrigation schedules or set-points by an account that has no approved change ticket.
+logsource: {product: ot_monitoring_server, category: configuration_change}
+detection:
+  selection: {object: [irrigation_schedule, pump_setpoint]}
+  no_ticket: {change_ticket: null}
+  condition: selection and no_ticket
+level: critical
+tags: [R01, R02, C09, C31]
+---
+title: Mass file modification (ransomware behaviour)
+id: asp-003
+description: More than 200 file modifications with changed extension on one host within 5 minutes.
+logsource: {category: file_event}
+detection:
+  selection: {event: file_rename_or_modify}
+  condition: selection | count(file) by host > 200
+  timeframe: 5m
+level: critical
+tags: [R11, R02, C31]
+---
+title: New privileged account created
+id: asp-004
+logsource: {product: identity, service: directory}
+detection:
+  selection: {event: account_created, privileged: true}
+  filter: {ticket_approved: true}
+  condition: selection and not filter
+level: high
+tags: [R09, C02, C03]
+---
+title: Firewall configuration drift
+id: asp-005
+logsource: {product: firewall, category: config_state}
+detection:
+  selection: {diff_from_version_control: true}
+  condition: selection
+level: medium
+tags: [R14, C21]
+---
+title: Repeated MFA failures for one account
+id: asp-006
+logsource: {product: identity, service: mfa}
+detection:
+  selection: {result: failure}
+  condition: selection | count() by account > 5
+  timeframe: 10m
+level: medium
+tags: [R09, C01]

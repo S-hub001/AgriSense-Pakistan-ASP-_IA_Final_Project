@@ -1,0 +1,15 @@
+sample_id,sample_unit,check,owner,date_tested,tester,vendor,contract_clause,breach_notice_h,result,note
+C06-S001,vendor contract,security clause and register entry present,Procurement + CISO,2026-11-02,Internal Audit,IrriTech,yes,48,PASS,Check satisfied
+C06-S002,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-29,Internal Audit,PumpSys,yes,48,PASS,Check satisfied
+C06-S003,vendor contract,security clause and register entry present,Procurement + CISO,2026-11-04,Internal Audit,SensorNet,yes,48,PASS,Check satisfied
+C06-S004,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-27,Internal Audit,DroneWorks,yes,48,PASS,Check satisfied
+C06-S005,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-27,Internal Audit,CloudHost PK,yes,48,PASS,Check satisfied
+C06-S006,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-15,Internal Audit,DDoSShield,yes,48,PASS,Check satisfied
+C06-S007,vendor contract,security clause and register entry present,Procurement + CISO,2026-11-01,Internal Audit,MailSecure,yes,48,PASS,Check satisfied
+C06-S008,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-25,Internal Audit,BackupVault,yes,48,PASS,Check satisfied
+C06-S009,vendor contract,security clause and register entry present,Procurement + CISO,2026-11-05,Internal Audit,SOC-Tools,yes,48,PASS,Check satisfied
+C06-S010,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-28,Internal Audit,IdentityCo,yes,48,PASS,Check satisfied
+C06-S011,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-25,Internal Audit,GatewayCo,yes,48,PASS,Check satisfied
+C06-S012,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-18,Internal Audit,PLC Partners,yes,48,PASS,Check satisfied
+C06-S013,vendor contract,security clause and register entry present,Procurement + CISO,2026-11-05,Internal Audit,AgriSat,yes,48,PASS,Check satisfied
+C06-S014,vendor contract,security clause and register entry present,Procurement + CISO,2026-10-30,Internal Audit,AI-Model Hub,yes,48,PASS,Check satisfied

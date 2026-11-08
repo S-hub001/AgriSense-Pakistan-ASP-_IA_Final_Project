@@ -1,0 +1,21 @@
+sample_id,sample_unit,check,owner,date_tested,tester,result,note
+C20-S001,portal test,scrubbing and rate limit active,CIO,2026-10-30,Internal Audit,PASS,Check satisfied
+C20-S002,portal test,scrubbing and rate limit active,CIO,2026-10-26,Internal Audit,PASS,Check satisfied
+C20-S003,portal test,scrubbing and rate limit active,CIO,2026-10-18,Internal Audit,PASS,Check satisfied
+C20-S004,portal test,scrubbing and rate limit active,CIO,2026-10-16,Internal Audit,PASS,Check satisfied
+C20-S005,portal test,scrubbing and rate limit active,CIO,2026-10-28,Internal Audit,PASS,Check satisfied
+C20-S006,portal test,scrubbing and rate limit active,CIO,2026-10-20,Internal Audit,PASS,Check satisfied
+C20-S007,portal test,scrubbing and rate limit active,CIO,2026-10-28,Internal Audit,PASS,Check satisfied
+C20-S008,portal test,scrubbing and rate limit active,CIO,2026-11-04,Internal Audit,PASS,Check satisfied
+C20-S009,portal test,scrubbing and rate limit active,CIO,2026-10-17,Internal Audit,PASS,Check satisfied
+C20-S010,portal test,scrubbing and rate limit active,CIO,2026-10-23,Internal Audit,PASS,Check satisfied
+C20-S011,portal test,scrubbing and rate limit active,CIO,2026-11-01,Internal Audit,PASS,Check satisfied
+C20-S012,portal test,scrubbing and rate limit active,CIO,2026-10-31,Internal Audit,PASS,Check satisfied
+C20-S013,portal test,scrubbing and rate limit active,CIO,2026-10-22,Internal Audit,PASS,Check satisfied
+C20-S014,portal test,scrubbing and rate limit active,CIO,2026-10-28,Internal Audit,PASS,Check satisfied
+C20-S015,portal test,scrubbing and rate limit active,CIO,2026-10-18,Internal Audit,PASS,Check satisfied
+C20-S016,portal test,scrubbing and rate limit active,CIO,2026-10-26,Internal Audit,PASS,Check satisfied
+C20-S017,portal test,scrubbing and rate limit active,CIO,2026-10-20,Internal Audit,PASS,Check satisfied
+C20-S018,portal test,scrubbing and rate limit active,CIO,2026-10-15,Internal Audit,PASS,Check satisfied
+C20-S019,portal test,scrubbing and rate limit active,CIO,2026-10-19,Internal Audit,PASS,Check satisfied
+C20-S020,portal test,scrubbing and rate limit active,CIO,2026-11-03,Internal Audit,PASS,Check satisfied

@@ -1,0 +1,21 @@
+sample_id,sample_unit,check,owner,date_tested,tester,result,note
+C32-S001,IR plan element,"present, current and exercised",CISO,2026-10-15,Internal Audit,PASS,Check satisfied
+C32-S002,IR plan element,"present, current and exercised",CISO,2026-10-17,Internal Audit,PASS,Check satisfied
+C32-S003,IR plan element,"present, current and exercised",CISO,2026-10-16,Internal Audit,PASS,Check satisfied
+C32-S004,IR plan element,"present, current and exercised",CISO,2026-10-15,Internal Audit,PASS,Check satisfied
+C32-S005,IR plan element,"present, current and exercised",CISO,2026-10-16,Internal Audit,PASS,Check satisfied
+C32-S006,IR plan element,"present, current and exercised",CISO,2026-11-04,Internal Audit,PASS,Check satisfied
+C32-S007,IR plan element,"present, current and exercised",CISO,2026-10-25,Internal Audit,PASS,Check satisfied
+C32-S008,IR plan element,"present, current and exercised",CISO,2026-11-04,Internal Audit,PASS,Check satisfied
+C32-S009,IR plan element,"present, current and exercised",CISO,2026-10-19,Internal Audit,PASS,Check satisfied
+C32-S010,IR plan element,"present, current and exercised",CISO,2026-10-15,Internal Audit,PASS,Check satisfied
+C32-S011,IR plan element,"present, current and exercised",CISO,2026-10-15,Internal Audit,PASS,Check satisfied
+C32-S012,IR plan element,"present, current and exercised",CISO,2026-10-30,Internal Audit,PASS,Check satisfied
+C32-S013,IR plan element,"present, current and exercised",CISO,2026-10-16,Internal Audit,PASS,Check satisfied
+C32-S014,IR plan element,"present, current and exercised",CISO,2026-10-15,Internal Audit,PASS,Check satisfied
+C32-S015,IR plan element,"present, current and exercised",CISO,2026-11-02,Internal Audit,PASS,Check satisfied
+C32-S016,IR plan element,"present, current and exercised",CISO,2026-10-18,Internal Audit,PASS,Check satisfied
+C32-S017,IR plan element,"present, current and exercised",CISO,2026-10-29,Internal Audit,PASS,Check satisfied
+C32-S018,IR plan element,"present, current and exercised",CISO,2026-10-16,Internal Audit,PASS,Check satisfied
+C32-S019,IR plan element,"present, current and exercised",CISO,2026-10-21,Internal Audit,PASS,Check satisfied
+C32-S020,IR plan element,"present, current and exercised",CISO,2026-11-03,Internal Audit,PASS,Check satisfied
