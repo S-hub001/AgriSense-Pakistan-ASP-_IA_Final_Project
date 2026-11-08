@@ -1,0 +1,11 @@
+sample_id,sample_unit,check,owner,date_tested,tester,result,note
+C39-S001,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-20,Internal Audit,PASS,Check satisfied
+C39-S002,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-11-05,Internal Audit,PASS,Check satisfied
+C39-S003,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-23,Internal Audit,FAIL,Playbook step not yet exercised in a tabletop (second scenario scheduled)
+C39-S004,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-21,Internal Audit,PASS,Check satisfied
+C39-S005,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-22,Internal Audit,PASS,Check satisfied
+C39-S006,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-16,Internal Audit,PASS,Check satisfied
+C39-S007,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-15,Internal Audit,FAIL,Playbook step not yet exercised in a tabletop (second scenario scheduled)
+C39-S008,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-16,Internal Audit,PASS,Check satisfied
+C39-S009,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-20,Internal Audit,PASS,Check satisfied
+C39-S010,AI incident exercise step,reporting route used and playbook step exercised,CISO / AI Lead,2026-10-23,Internal Audit,PASS,Check satisfied

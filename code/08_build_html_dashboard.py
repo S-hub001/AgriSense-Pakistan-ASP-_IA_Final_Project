@@ -69,7 +69,8 @@ ${tile("IAM readiness",R.readiness.IAM.toFixed(0)+"%",col(R.readiness.IAM,90,75)
 ${tile("BC/DR readiness",R.readiness["BC/DR"].toFixed(0)+"%",col(R.readiness["BC/DR"],90,75))}
 ${tile("Incident readiness",R.readiness["Incident Response"].toFixed(0)+"%",col(R.readiness["Incident Response"],90,75))}
 ${tile("AI governance readiness",R.ai_readiness.toFixed(1)+" / 10",col(R.ai_readiness,8,6))}
-${tile("AI automation gain",K.automation_gain_pct.toFixed(0)+"% time saved",col(K.automation_gain_pct,50,25))}</div>
+${tile("AI automation gain",K.automation_gain_pct.toFixed(0)+"% time saved",col(K.automation_gain_pct,50,25))}
+${tile("Residual decisions",["Accept","Monitor","Mitigate"].map(d=>d+" "+R.risks.filter(r=>r.decision==d).length).join(" | "),"var(--g)")}</div>
 <div class="two"><div class="card"><h2>Top 5 risks (residual, inherent in brackets)</h2><ol>${topR.map(r=>`<li>${r.id} ${esc(r.name)} - <b>${r.residual}</b> (${r.inherent})</li>`).join("")}</ol>
 <p><b>Overall IA status: <span style="color:var(--g)">${status}</span></b></p></div>
 <div class="card"><h2>Maturity by capability (0-5)</h2>${Object.entries(R.maturity).map(([k,v])=>`<div style="display:grid;grid-template-columns:140px 1fr 36px;gap:8px;align-items:center;margin:4px 0">${k}<div class="bar"><i style="width:${v*20}%;background:${col(v,3.5,2.5)}"></i></div>${v}</div>`).join("")}</div></div>`;
@@ -88,7 +89,7 @@ function drawRisks(){const v=$("#rv").value;const key=v=="inherent"?["L","I"]:["
  $("#hm").innerHTML=h;
  let rs=R.risks.filter(r=>!cell||(r[key[0]]==cell[0]&&r[key[1]]==cell[1]));
  $("#rt").textContent=cell?`Risks at L${cell[0]} x I${cell[1]}`:"All risks";
- $("#rtab").innerHTML="<tr><th>ID</th><th>Risk</th><th>Inh.</th><th>Res.</th><th>Rating</th><th>Treatment</th><th>Owner</th></tr>"+rs.map(r=>`<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${r.inherent}</td><td>${r.residual}</td><td>${lvl(v=="inherent"?r.inherent:r.residual)}</td><td>${esc(r.treatment)}</td><td>${esc(r.owner)}</td></tr>`).join("")}
+ $("#rtab").innerHTML="<tr><th>ID</th><th>Risk</th><th>Inh.</th><th>Res.</th><th>Rating</th><th>Residual decision</th><th>Open gaps</th><th>Owner</th></tr>"+rs.map(r=>`<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${r.inherent}</td><td>${r.residual}</td><td>${lvl(v=="inherent"?r.inherent:r.residual)}</td><td><span class="pill ${r.decision=="Accept"?"Effective":r.decision=="Monitor"?"Partially":"Ineffective"}">${r.decision}</span></td><td>${r.open_controls.join(", ")||"-"}</td><td>${esc(r.owner)}</td></tr>`).join("")}
 $("#hm").onclick=e=>{const d=e.target.closest("[data-l]");if(!d)return;cell=[+d.dataset.l,+d.dataset.i];drawRisks()};
 $("#rv").onchange=drawRisks;$("#rclr").onclick=()=>{cell=null;drawRisks()};drawRisks();
 
@@ -116,7 +117,17 @@ function drawF(){const t=$("#ft").value;$("#ftab").innerHTML="<tr><th>ID</th><th
 $("#ft").oninput=drawF;drawF();
 
 // ---- BC/DR (live RTO calculator)
-$("#t5").innerHTML=`<div class="card"><h2>BIA - RTO = Detect + Decide + Recover + Verify (edit the hours to recalculate)</h2><div class="wrap"><table id="btab"></table></div><div class="note">RTO must be below MTPD. Tier 1 up to 4 h, Tier 2 up to 12 h, Tier 3 up to 24 h.</div></div>`;
+$("#t5").innerHTML=`<div class="card"><h2>What these terms mean</h2><table><tr><th style="width:160px">Term</th><th>Meaning</th></tr>
+<tr><td><b>MTPD</b></td><td>Maximum Tolerable Period of Disruption - the longest the business can be without this service before the damage becomes unacceptable.</td></tr>
+<tr><td><b>RPO</b></td><td>Recovery Point Objective - the most data (measured in time) ASP can afford to lose, e.g. 15 min means the last backup or replica must be no older than 15 minutes.</td></tr>
+<tr><td><b>RTO</b></td><td>Recovery Time Objective - the time to get the service working again. Calculated here as Detect + Decide + Recover + Verify and it must be smaller than MTPD.</td></tr>
+<tr><td><b>Detect</b></td><td>Hours from the failure or attack starting until the SOC or monitoring notices it.</td></tr>
+<tr><td><b>Decide</b></td><td>Hours to confirm the incident, choose the response and obtain approval (for example the CIO declaring failover on CISO advice).</td></tr>
+<tr><td><b>Recover</b></td><td>Hours of technical work to restore the service from replica, backup or standby site.</td></tr>
+<tr><td><b>Verify</b></td><td>Hours to test that the restored service and data are correct and safe before reconnecting users or farms.</td></tr>
+<tr><td><b>Tier</b></td><td>Priority class from the RTO: Tier 1 up to 4 h, Tier 2 up to 12 h, Tier 3 up to 24 h.</td></tr></table>
+<div class="note">Example: Irrigation control: 0.25 + 0.25 + 1.0 + 0.5 = 2 h RTO, below the 8 h MTPD, so it is Tier 1.</div></div>
+<div class="card"><h2>BIA - RTO = Detect + Decide + Recover + Verify (edit the hours to recalculate)</h2><div class="wrap"><table id="btab"></table></div><div class="note">RTO must be below MTPD. Tier 1 up to 4 h, Tier 2 up to 12 h, Tier 3 up to 24 h.</div></div>`;
 function drawB(){$("#btab").innerHTML="<tr><th>Service</th><th>MTPD</th><th>RPO</th><th>Detect</th><th>Decide</th><th>Recover</th><th>Verify</th><th>RTO (h)</th><th>Check</th><th>Tier</th></tr>"+R.bcdr.map((b,i)=>`<tr><td>${esc(b.service)}</td><td>${b.mtpd}</td><td>${b.rpo}</td>${b.parts.map((p,j)=>`<td><input type="number" step="0.25" min="0" value="${p}" data-i="${i}" data-j="${j}" style="width:62px"></td>`).join("")}<td id="rto${i}"></td><td id="ok${i}"></td><td id="tr${i}"></td></tr>`).join("");calcB()}
 function calcB(){R.bcdr.forEach((b,i)=>{const r=b.parts.reduce((a,x)=>a+x,0),m=parseFloat(b.mtpd);$("#rto"+i).innerHTML="<b>"+r+"</b>";$("#ok"+i).innerHTML=`<span class="pill ${r<m?"Effective":"Ineffective"}">${r<m?"RTO < MTPD":"CHECK"}</span>`;$("#tr"+i).textContent=r<=4?1:r<=12?2:3})}
 $("#btab").oninput=e=>{const t=e.target;if(t.dataset.i===undefined)return;R.bcdr[+t.dataset.i].parts[+t.dataset.j]=parseFloat(t.value)||0;calcB()};drawB();

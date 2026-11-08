@@ -61,16 +61,30 @@ def main():
     ce = 100 * eff / len(ctl)
 
     # ---- residual risk (traceable formula)
+    # CE_r = mean status score of linked controls (Effective 1, Partially 0.5, Ineffective 0).
+    # L_res moves from inherent L toward (target L - 1, min 1) as CE_r -> 1: fully tested controls justify going one step below the plan.
+    # I_res moves from inherent I toward the Assignment 2 target impact (impact is reduced by backups, insurance, segmentation).
     risks = []
     for r in D.RISKS:
         rid, name, asset, L, I, treat, owner, tL, tI, dom = r
         linked = [c for c in ctl.values() if rid in c["risks"] and c["id"] != "C36"]
         score = {"Effective": 1.0, "Partially effective": 0.5, "Ineffective": 0.0}
         cer = sum(score[c["status"]] for c in linked) / len(linked)
-        Lr = max(tL, rhu(L - (L - tL) * cer)); Ir = max(tI, rhu(I - (I - tI) * cer))
+        floorL = max(1, tL - 1)
+        Lr = max(floorL, rhu(L - (L - floorL) * cer)); Ir = max(tI, rhu(I - (I - tI) * cer))
+        open_ctl = [c["id"] for c in linked if c["status"] != "Effective"]
+        resid = Lr * Ir
+        # residual decision rule: Mitigate = residual >= 6, or an open gap in a recovery-time control (BC/DR);
+        # Monitor = any other open control gap or residual 5; Accept = residual <= 4 with all linked controls Effective
+        if resid >= 6 or any(c in ("C27", "C28", "C29") for c in open_ctl):
+            decision = "Mitigate"
+        elif open_ctl or resid >= 5:
+            decision = "Monitor"
+        else:
+            decision = "Accept"
         risks.append(dict(id=rid, name=name, asset=asset, L=L, I=I, inherent=L * I, treatment=treat, owner=owner,
                           target_L=tL, target_I=tI, target=tL * tI, controls=[c["id"] for c in linked],
-                          ce_r=cer, Lr=Lr, Ir=Ir, residual=Lr * Ir, domain=dom))
+                          ce_r=cer, Lr=Lr, Ir=Ir, residual=resid, domain=dom, open_controls=open_ctl, decision=decision))
     avg_res = sum(r["residual"] for r in risks) / len(risks)
     avg_inh = sum(r["inherent"] for r in risks) / len(risks)
     hi_inh = sum(r["inherent"] >= 10 for r in risks)
@@ -124,6 +138,7 @@ def main():
     json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1)
     print(f"Controls effective {eff}/{len(ctl)} = CE {ce:.1f}%")
     print(f"Requirements satisfied {sat}/{len(reqs)} = Compliance {compliance:.2f}%")
+    print("Residual decisions:", {d: sum(r["decision"] == d for r in risks) for d in ("Accept", "Monitor", "Mitigate")}, [r["id"] for r in risks if r["decision"] == "Mitigate"])
     print(f"Avg inherent {avg_inh:.2f} -> avg residual {avg_res:.2f}; High+ residual risks {hi_res}")
     print(f"Maturity {gov_m}  {mat}")
     print(f"Readiness {ready}  AI readiness {ai_ready}/10  findings {len(findings)} (formal {nf})  crit gaps {crit_gaps}")

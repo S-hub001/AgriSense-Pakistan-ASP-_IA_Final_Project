@@ -1,0 +1,13 @@
+sample_id,sample_unit,check,owner,date_tested,tester,result,note
+C38-S001,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-11-05,Internal Audit,PASS,Check satisfied
+C38-S002,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-24,Internal Audit,PASS,Check satisfied
+C38-S003,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-22,Internal Audit,PASS,Check satisfied
+C38-S004,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-15,Internal Audit,PASS,Check satisfied
+C38-S005,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-31,Internal Audit,PASS,Check satisfied
+C38-S006,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-15,Internal Audit,PASS,Check satisfied
+C38-S007,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-19,Internal Audit,PASS,Check satisfied
+C38-S008,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-28,Internal Audit,PASS,Check satisfied
+C38-S009,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-20,Internal Audit,PASS,Check satisfied
+C38-S010,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-26,Internal Audit,PASS,Check satisfied
+C38-S011,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-10-25,Internal Audit,PASS,Check satisfied
+C38-S012,AI use case / AI system,"policy applies, laws listed, purpose and impact documented",AI/Data Science Lead,2026-11-05,Internal Audit,PASS,Check satisfied

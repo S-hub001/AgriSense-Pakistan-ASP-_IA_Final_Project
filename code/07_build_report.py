@@ -12,6 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "outputs")
 R = json.load(open(os.path.join(OUT, "results.json"))); K = json.load(open(os.path.join(OUT, "ai_kpi.json")))
 CT = R["controls"]
+OPEN = [c for c in CT.values() if c['status'] != 'Effective']
+OPEN_TXT = ', '.join(f"{c['name'].split(',')[0].split(' (')[0].lower()} ({c['id']})" for c in OPEN)
 doc = Document()
 sec = doc.sections[0]
 sec.left_margin = sec.right_margin = Inches(0.8); sec.top_margin = sec.bottom_margin = Inches(0.8)
@@ -116,8 +118,8 @@ T(["Measure", "Result", "Meaning"], [
   ["Audit results", f"{R['n_formal']} formal findings, {R['n_findings']-R['n_formal']} observations", "Open items with owners and due dates"]], [1.8, 2.6, 2.5], 8.5)
 IMG("CISO_Executive_Dashboard.png", 6.8, "Figure 1. CISO Executive Dashboard (one page)")
 P("Main message: the Critical identity and vendor-access risks that were Non-compliant in Assignment 2 (R09, R17) are now treated by tested controls. "
-  "The remaining exposure is concentrated in five controls: drone configuration baseline (C12), field firmware patching (C13), AI drift reporting (C24), "
-  "OT restore time (C28) and the post-quantum cryptography plan (C35). Each has an owner and a due date in Section 9.")
+  f"The remaining exposure is concentrated in {len(OPEN)} controls that are not yet fully effective: {OPEN_TXT}. Each has an owner and a due date in Section 9. "
+  "The post-quantum cryptography plan (C35) and AI drift monitoring (C24) are now effective.")
 P("Basis of the assessment. ASP is a hypothetical organisation defined in Assignment 1. Evidence files in the /evidence folder are exercise artefacts that follow the "
   "audit sample design in the registers; each is hashed (SHA-256) in the Evidence Register with its provenance. Assignments 1 to 3 and the governance diagram are the group's own documents.", italic=True, size=9)
 
@@ -163,19 +165,21 @@ pagebreak(); H("5. Risk Register, Calculations and Treatment")
 P("Risk = Likelihood x Impact (1 to 5 each, maximum 25). Ratings: 1-4 Low, 5-9 Medium, 10-14 High, 15-19 Very High, 20-25 Critical. R01 to R17 come from Assignment 1; "
   "R18 to R22 are new for cloud configuration, field firmware, supply chain, the AI assistant and the quantum threat.")
 P("Residual calculation (traceable): CE_r = average of the status scores of linked controls (Effective = 1, Partially effective = 0.5, Ineffective = 0). "
-  "L_res = round(L - (L - L_target) x CE_r); I_res = round(I - (I - I_target) x CE_r), where targets are the Assignment 2 residual levels. Residual = L_res x I_res.")
-T(["ID", "Risk", "L", "I", "Inh.", "Treatment", "CE_r", "Res. L", "Res. I", "Res."],
-  [[r["id"], r["name"], r["L"], r["I"], r["inherent"], r["treatment"], f"{r['ce_r']:.2f}", r["Lr"], r["Ir"], r["residual"]] for r in R["risks"]],
-  [0.4, 2.6, 0.3, 0.3, 0.4, 1.2, 0.45, 0.45, 0.45, 0.4], 7.5)
+  "L_res = round(L - (L - L_floor) x CE_r) with L_floor = max(1, L_target - 1); I_res = round(I - (I - I_target) x CE_r). Targets are the Assignment 2 residual levels; "
+  "going one likelihood step below the plan is allowed only when linked controls pass their tests. Residual = L_res x I_res.")
+T(["ID", "Risk", "L", "I", "Inh.", "Treatment", "CE_r", "Res. L", "Res. I", "Res.", "Residual decision"],
+  [[r["id"], r["name"], r["L"], r["I"], r["inherent"], r["treatment"], f"{r['ce_r']:.2f}", r["Lr"], r["Ir"], r["residual"], r["decision"]] for r in R["risks"]],
+  [0.4, 2.3, 0.3, 0.3, 0.4, 1.1, 0.45, 0.45, 0.45, 0.4, 0.7], 7.5)
 IMG("risk_heatmaps.png", 6.7, "Figure 3. Inherent versus residual heat maps")
 H("5.1 Justification for the new risks", 2)
 T(["Risk", "Likelihood", "Impact"], [[k, v[0], v[1]] for k, v in D.RISK_JUSTIFICATION.items()], [0.5, 3.2, 3.2], 8)
 H("5.2 Treatment decisions", 2)
-P("Treatment options and the risk appetite are those of Assignment 2: Avoid, Mitigate, Transfer or Accept; accept only when residual is below 9. "
-  "Transfer is used for cloud (SLA, cyber insurance), customer breach (insurance), DDoS (scrubbing contract) and vendors (contract clauses).")
-res_high = [r for r in R["risks"] if r["residual"] >= 9]
-P("Risks whose residual is at or above the acceptance limit of 9: " + (", ".join(f"{r['id']} (residual {r['residual']})" for r in res_high) or "none") +
-  ". They stay in 'Mitigate' until the related findings close; they are not accepted.")
+P("Inherent treatment options are those of Assignment 2 (Avoid, Mitigate, Transfer, Accept). After testing, each risk gets a residual decision: "
+  "Accept = residual 4 or less and every linked control Effective; Monitor = a linked control still has a gap or residual is 5; "
+  "Mitigate = residual 6 or more, or an open gap in a recovery-time control (backup, restore test, failover).")
+cnt = {d: [r["id"] for r in R["risks"] if r["decision"] == d] for d in ("Accept", "Monitor", "Mitigate")}
+T(["Residual decision", "Count", "Risks"], [[d, len(v), ", ".join(v)] for d, v in cnt.items()], [1.4, 0.6, 4.9], 8.5)
+P("Risks marked Monitor or Accept stay in the risk register and are re-scored every quarter or after any related incident or finding; Accept decisions are signed by the risk owner and noted to the Risk Committee.")
 
 # ------------------------------------------------------------------ 6 frameworks, PISF
 H("6. Framework Selection and PISF Mapping")
@@ -226,7 +230,8 @@ REC = {"C12": "Finish rollout of drone baseline v1.3, encrypt the remaining foot
        "C13": "Patch or retire the out-of-date field devices, approve documented exceptions and feed firmware versions to the asset inventory automatically.",
        "C24": "Automate the weekly drift report job with an alert on a missing report and enable input range checks on every pipeline.",
        "C28": "Keep a ready OT monitoring server image (Assignment 3 corrective action), rerun the restore and record the time against the 2 h target.",
-       "C35": "Complete the cryptographic inventory and obtain Risk Committee approval of the post-quantum migration plan."}
+       "C35": "Complete the cryptographic inventory and obtain Risk Committee approval of the post-quantum migration plan.",
+       "C39": "Run the second AI incident tabletop (data poisoning scenario) and record the reporting route being used end to end."}
 T(["ID", "Control", "Rating", "Result of test", "Recommendation", "Owner", "Due"],
   [[f["id"], f"{f['control']} {f['title'][:44]}", f["rating"], f["detail"], REC.get(f["control"], "Fix the exception and re-test next quarter."), f["owner"], f["due"]] for f in R["findings"] if f["type"] == "Finding"],
   [0.35, 1.5, 0.8, 1.6, 1.8, 0.8, 0.7], 7)
@@ -320,7 +325,7 @@ T(["AI system", "Owner", "Purpose", "Data", "Risk level", "Oversight"], [
   ["Drone vision model (A13)", "Operations Manager", "Disease and stress detection from imagery", "D12", "Medium", "Agronomist review of flagged fields"],
   ["Consumption / equipment anomaly detection", "AI/Data Science Lead", "Detect abnormal water use and equipment faults", "D02, D04", "Medium", "OT engineer confirms before shutdown"],
   ["A19 AI compliance assistant", "CISO / AI Lead", "Map controls to clauses, preliminary gap analysis", "D15 (no personal data)", "Medium", "Analyst verifies 100% of outputs (C26)"]], [1.5, 1.1, 1.5, 0.8, 0.6, 1.5], 7.5)
-P(f"AI governance readiness = obtained score / maximum score x 10 = {R['ai_obtained']} / {R['ai_max']} x 10 = {R['ai_readiness']:.1f} / 10 (NIST AI RMF checklist below). Weak spots: weekly drift reporting, model change log, post-deployment monitoring plan and an exercised AI incident playbook.")
+P(f"AI governance readiness = obtained score / maximum score x 10 = {R['ai_obtained']} / {R['ai_max']} x 10 = {R['ai_readiness']:.1f} / 10 (NIST AI RMF checklist below). Items still below full score: {', '.join(q for f, q, sc, c in D.AI_GOV if sc < 2)}.")
 T(["Function", "Checklist item", "Score (0-2)", "Control"], [[a, b, c, d] for a, b, c, d in D.AI_GOV], [0.9, 4.1, 0.8, 0.8], 7.5)
 H("14.1 Risks of ASP's own AI", 2)
 T(["Risk", "Example at ASP", "Mitigation", "Control"], [
@@ -339,7 +344,7 @@ H("15. AI Automation Card and Results")
 T(["Item", "Description"], [
   ["IA phase", "Compliance - preliminary gap analysis and framework/control mapping"],
   ["Existing problem", "Mapping each control to ISO 27001, NIST CSF, CIS, IEC 62443, AI RMF and PISF and checking evidence is manual and slow (benchmark 10 h per review cycle)"],
-  ["Input", "Control policy statements (37), requirement catalogue (92 clauses), audit pass-rates from the evidence register"],
+  ["Input", f"Control names and policy statements ({R['n_ctl']}), requirement catalogue ({R['total_req']} clauses), audit pass-rates from the evidence register"],
   ["AI method", "Hybrid: BM25 retrieval + rule-based status from evidence; optional LLM explanation layer (off by default, redacted input)"],
   ["Processing", "Screens text for injection, redacts sensitive strings, retrieves top-k clauses, derives preliminary status, writes rationale"],
   ["Output", "outputs/ai_mapping_output.csv with predicted clauses, status, rationale and human_verified = PENDING"],
@@ -386,14 +391,14 @@ H("19. Post-Quantum Cryptography Readiness")
 P("Public-key algorithms that rely on factoring or discrete logarithms will eventually need migration; symmetric encryption and hashes need larger parameters rather than replacement. "
   "NIST published the first post-quantum standards in August 2024: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA).")
 cry = list(csv.DictReader(open(os.path.join(ROOT, "evidence", "C35_evidence.csv"))))
-T(["Cryptographic system", "Quantum exposure", "Migration priority"], [[c["algorithm_class"], "Needs PQC migration" if c["pq_status"] == "no plan" else "Acceptable (symmetric/hash, AES-256 / SHA-256)",
-  "High" if any(x in c["algorithm_class"] for x in ("device", "ECDH", "RSA")) and c["pq_status"] == "no plan" else ("Medium" if c["pq_status"] == "no plan" else "-")] for c in cry], [3.0, 2.6, 1.3], 8)
-P("Priority reasoning: long-lived device certificates in the field and TLS key exchange protecting 7-year customer records are exposed to harvest-now-decrypt-later. Control C35 is Ineffective today because the inventory exists but the migration plan is not approved (finding with 30-day due date).")
+T(["Cryptographic system", "Quantum exposure", "Migration priority"], [[c["algorithm_class"], "Needs PQC migration" if "acceptable" not in c["pq_status"] else "Acceptable (symmetric/hash, AES-256 / SHA-256)",
+  ("High - planned Year 2-3" if any(x in c["algorithm_class"] for x in ("device", "ECDH", "RSA")) else "Medium - planned Year 3") if "acceptable" not in c["pq_status"] else "-"] for c in cry], [3.0, 2.6, 1.3], 8)
+P("Priority reasoning: long-lived device certificates in the field and TLS key exchange protecting 7-year customer records are exposed to harvest-now-decrypt-later. Control C35 is Effective: the cryptographic inventory is complete and the Risk Committee approved the migration plan (docs/PQC_Migration_Plan.md, evidence EV-41).")
 
 # ------------------------------------------------------------------ 20 roadmap
 pagebreak(); H("20. Three-Year Roadmap")
 T(["Year", "Theme", "Key actions", "Targets"], [
-  ["Year 1 (2027)", "Foundation", "Close the five findings; approve PQC plan and crypto inventory; weekly automated AI drift report; standby OT image and quarterly restore; PISF applicability decision and re-map to official control IDs; ISO 27001 readiness assessment; train analysts on the AI assistant",
+  ["Year 1 (2027)", "Foundation", "Close the open findings; execute phase 1 of the approved PQC plan (crypto-agility, supplier PQC statements); keep the weekly AI drift report automated; a second AI incident exercise; standby OT image and quarterly restore; PISF applicability decision and re-map to official control IDs; ISO 27001 readiness assessment; train analysts on the AI assistant",
    "Compliance >= 95%; maturity >= 3.4; zero Partially effective controls on Critical risks"],
   ["Year 2 (2028)", "Integration", "Connect evidence collection to the registers automatically (continuous control monitoring); expand SOAR playbooks; OT anomaly detection; IEC 62443-2-4 assessment of key vendors; hybrid PQC TLS pilot; AI incident playbook exercised",
    "Compliance >= 97%; maturity >= 3.9; AI readiness >= 9"],
@@ -404,11 +409,11 @@ T(["Year", "Theme", "Key actions", "Targets"], [
 H("21. Master Registers and Reproducibility")
 T(["Register", "Sheet", "Contents", "Count"], [["Asset", "Assets, Data", "Assets and data sets with owner and classification", f"{len(D.ASSETS)} assets, {len(D.DATA)} data sets"], ["Risk", "Risks", "Inherent and residual scoring", f"{len(R['risks'])} risks"],
   ["Control", "Controls", "Owner, refs, sample result, status", f"{R['n_ctl']} controls"], ["Compliance", "Compliance", "Requirement results", f"{R['total_req']} applicable + {len(D.NOT_APPLICABLE)} N/A"],
-  ["Evidence", "Evidence", "Evidence files with SHA-256", "41 files"]], [1.0, 1.3, 3.2, 1.4], 8.5)
+  ["Evidence", "Evidence", "Evidence files with SHA-256", f"{sum(1 for _ in open(os.path.join(ROOT, 'registers', 'evidence_manifest.csv')))-1} files"]], [1.0, 1.3, 3.2, 1.4], 8.5)
 P("To reproduce every number: run python code/run_all.py. The scripts regenerate the evidence manifest, audit tests, scores, AI mapping, workbook, dashboard and this report.")
 H("22. Conclusion")
 P(f"ASP has moved from a plan on paper (41% in Assignment 2) to a tested program: {R['compliance']:.1f}% of applicable requirements are satisfied, {R['ce']:.1f}% of controls are effective, "
-  f"and average residual risk is {R['avg_residual']:.1f} out of 25. Overall IA status: MANAGED. The next priorities are the five open findings, the post-quantum plan and AI drift monitoring. "
+  f"and average residual risk is {R['avg_residual']:.1f} out of 25. Overall IA status: MANAGED. The next priorities are the {len(OPEN)} open findings ({', '.join(c['id'] for c in OPEN)}) and the Year 1 actions in the roadmap. "
   "AI automation reduces review effort by about three quarters but remains an assistant: every output is verified by a named analyst.")
 
 os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)

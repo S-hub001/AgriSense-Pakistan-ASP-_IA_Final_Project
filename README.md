@@ -42,10 +42,10 @@ The governance structure diagram is in `diagrams/governance_structure.drawio`.
 Final-project work:
 - Integrated **five master registers**: asset, risk, control, compliance, evidence.
 - 20 assets, 15 data sets, 22 risks (17 from Assignment 1 plus 5 new: cloud misconfiguration, field firmware, supply chain, AI assistant, quantum).
-- 37 controls, each with an owner, linked risks, mapped framework clauses and an evidence file.
-- 92 applicable requirements (4 more judged not applicable, with justification) across ISO/IEC 27001:2022, NIST CSF 2.0, CIS Controls v8, ISA/IEC 62443, NIST SP 800-82 Rev.3, NIST AI RMF, COBIT 2019 and PISF 2026 (domain level).
+- 39 controls, each with an owner, linked risks, mapped framework clauses and an evidence file.
+- 97 applicable requirements (4 more judged not applicable, with justification) across ISO/IEC 27001:2022, NIST CSF 2.0, CIS Controls v8, ISA/IEC 62443, NIST SP 800-82 Rev.3, NIST AI RMF, COBIT 2019 and PISF 2026 (domain level).
 - Audit tests that read each evidence file and derive control status, compliance, residual risk, maturity and readiness.
-- Findings with owners and due dates (5 formal findings, 18 observations).
+- Findings with owners and due dates (4 formal findings, 19 observations).
 - An **AI automation prototype**: preliminary compliance and control-mapping assistant with injection screening, redaction, evaluation and a trust score.
 - SIEM detection rules (Sigma format) and a SOAR playbook.
 - IAM architecture, data protection and DR architecture, SOC architecture, incident response plan and scenario.
@@ -56,18 +56,18 @@ Final-project work:
 
 | Measure | Result |
 |---|---|
-| Compliance (satisfied / applicable requirements) | 90.2% (83 of 92) |
-| Control effectiveness | 86.5% (32 of 37) |
-| Average risk score | 15.0 inherent, 7.2 residual (of 25) |
-| Governance maturity | 3.09 / 5 |
+| Compliance (satisfied / applicable requirements) | 92.8% (90 of 97); NIST AI RMF 90.9% (10 of 11) |
+| Control effectiveness | 89.7% (35 of 39) |
+| Average risk score | 15.0 inherent, 3.8 residual (of 25); residual decisions: 17 Accept, 2 Monitor, 3 Mitigate |
+| Governance maturity | 3.15 / 5 |
 | IAM / BC-DR / Incident readiness | 99% / 92% / 99% |
-| AI governance readiness | 8.5 / 10 |
-| AI automation gain | 75% (10 h manual to about 2.5 h assisted) |
-| AI trust score | 48.3% (43 of 89 clause recommendations correct) |
-| Audit findings | 5 formal, 18 observations |
+| AI governance readiness | 9.5 / 10 |
+| AI automation gain | 74% (10 h manual to about 2.6 h assisted) |
+| AI trust score | 64.3% (63 of 98 clause suggestions match the group mapping); top-3 control hit rate 84.6% |
+| Audit findings | 4 formal, 19 observations |
 
-Open findings: drone configuration baseline (C12), field firmware patching (C13), AI drift reporting (C24),
-OT restore time (C28) and the post-quantum cryptography plan (C35).
+Open findings: drone configuration baseline (C12), field firmware patching (C13), OT restore time (C28) and the AI incident playbook exercise (C39).
+The post-quantum plan (C35, `docs/PQC_Migration_Plan.md`) and AI drift monitoring (C24) are effective.
 
 Scoring formulas: `Risk = L x I`; `CE = effective controls / applicable controls x 100`;
 `Compliance = satisfied requirements / applicable requirements x 100` (a requirement is satisfied only if every mapped control is Effective);
@@ -81,7 +81,10 @@ ASP_IA_Final_Project/
 |-- README.md
 |-- docs/
 |   |-- ASP_Final_Project_Report.docx      full report (about 25 pages) incl. AI Automation Card
-|   `-- ASP_Final_Project_Report.pdf
+|   |-- ASP_Final_Project_Report.pdf
+|   |-- PQC_Migration_Plan.md              approved PQC plan (evidence for C35)
+|   |-- AI_Governance_Policy.md            AI policy (evidence for C23, C25, C26, C38, C39)
+|   `-- DELIVERABLES.md                    project-plan deliverables mapped to files
 |-- registers/
 |   |-- ASP_Master_Registers.xlsx          5 registers + scoring (live formulas), BC/DR, AI governance, maturity, AI KPI
 |   `-- evidence_manifest.csv              evidence index with SHA-256 hashes
@@ -134,9 +137,9 @@ The PDF copy of the report is not rebuilt by `run_all.py`; re-export it from Wor
 ## 6. AI automation
 
 - **Phase:** compliance, preliminary gap analysis and framework mapping.
-- **Method:** hybrid. BM25 retrieval maps control statements to framework clauses offline; rules take the preliminary status from the audit pass-rate. An optional LLM explanation layer runs only if `ANTHROPIC_API_KEY` is set; input is redacted and screened for prompt injection first.
+- **Method:** hybrid. BM25 retrieval maps control statements to framework clauses offline; rules take the preliminary status from the audit pass-rate. An optional LLM explanation layer runs only if `ANTHROPIC_API_KEY` is set (only the rationale text changes, never the clause suggestions or scores); input is redacted and screened for prompt injection first.
 - **Human oversight:** every output starts as `human_verified = PENDING`; an analyst must verify it before it enters the compliance register.
-- **Evaluation:** trust score 48.3% (strict clause-level precision against the group's own mapping), top-3 control hit rate 78.4%, 3 of 3 injection attacks blocked.
+- **Evaluation:** trust score 64.3% (strict clause-level precision against the group's own mapping), top-3 control hit rate 84.6%, 3 of 3 injection attacks blocked. An analyst can fill `outputs/ai_review.csv` (accept/reject) and re-run to get an analyst-validated trust score.
 - **Time saving:** the 10 h manual figure is the benchmark from the course brief; AI-assisted time is the measured script runtime plus modelled human verification (4 min per item). Replace these in `asp_data.py` with your own measurements if you have them.
 - **Limitations:** several frameworks describe the same control, so exact clause matching is modest. The tool is a triage aid, not an auditor.
 
@@ -152,7 +155,7 @@ re-map when the official implementation plan is available.
 
 ## 8. Roadmap (summary)
 
-- **Year 1 - Foundation:** close the five findings, approve the PQC plan, automate AI drift reporting, standby OT image, PISF applicability decision.
+- **Year 1 - Foundation:** close the open findings, start phase 1 of the approved PQC plan, keep AI drift reporting automated, standby OT image, PISF applicability decision.
 - **Year 2 - Integration:** continuous control monitoring, more SOAR playbooks, OT anomaly detection, vendor assessments against IEC 62443-2-4, hybrid PQC TLS pilot.
 - **Year 3 - Optimization:** ISO/IEC 27001 certification, PQC migration, continuous assurance dashboard, alignment to ISO/IEC 42001.
 

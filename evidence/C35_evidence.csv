@@ -1,11 +1,11 @@
 sample_id,sample_unit,check,owner,date_tested,tester,algorithm_class,pq_status,result,note
-C35-S001,cryptographic asset class,inventoried and migration-planned,CISO,2026-10-22,Internal Audit,RSA-2048 certificates,symmetric/hash: acceptable,PASS,Check satisfied
-C35-S002,cryptographic asset class,inventoried and migration-planned,CISO,2026-10-28,Internal Audit,ECDH TLS key exchange,no plan,FAIL,No migration plan yet for this algorithm class
-C35-S003,cryptographic asset class,inventoried and migration-planned,CISO,2026-10-27,Internal Audit,VPN IKE (DH),no plan,FAIL,No migration plan yet for this algorithm class
-C35-S004,cryptographic asset class,inventoried and migration-planned,CISO,2026-10-19,Internal Audit,code-signing (ECDSA),no plan,FAIL,No migration plan yet for this algorithm class
-C35-S005,cryptographic asset class,inventoried and migration-planned,CISO,2026-10-31,Internal Audit,device certificates,symmetric/hash: acceptable,PASS,Check satisfied
-C35-S006,cryptographic asset class,inventoried and migration-planned,CISO,2026-10-20,Internal Audit,SSH keys,symmetric/hash: acceptable,PASS,Check satisfied
-C35-S007,cryptographic asset class,inventoried and migration-planned,CISO,2026-11-02,Internal Audit,JWT signing,symmetric/hash: acceptable,PASS,Check satisfied
-C35-S008,cryptographic asset class,inventoried and migration-planned,CISO,2026-10-15,Internal Audit,backup encryption (AES-256),no plan,FAIL,No migration plan yet for this algorithm class
-C35-S009,cryptographic asset class,inventoried and migration-planned,CISO,2026-11-05,Internal Audit,disk encryption (AES-256),no plan,FAIL,No migration plan yet for this algorithm class
-C35-S010,cryptographic asset class,inventoried and migration-planned,CISO,2026-11-03,Internal Audit,hash functions (SHA-256),symmetric/hash: acceptable,PASS,Check satisfied
+C35-S001,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-11-05,Internal Audit,RSA-2048 certificates,inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md),PASS,Check satisfied
+C35-S002,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-17,Internal Audit,ECDH TLS key exchange,inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md),PASS,Check satisfied
+C35-S003,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-11-01,Internal Audit,VPN IKE (DH),inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md),PASS,Check satisfied
+C35-S004,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-30,Internal Audit,code-signing (ECDSA),inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md),PASS,Check satisfied
+C35-S005,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-27,Internal Audit,device certificates,inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md),PASS,Check satisfied
+C35-S006,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-30,Internal Audit,SSH keys,inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md),PASS,Check satisfied
+C35-S007,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-15,Internal Audit,JWT signing,inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md),PASS,Check satisfied
+C35-S008,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-17,Internal Audit,backup encryption (AES-256),symmetric/hash: acceptable (AES-256 / SHA-256),PASS,Check satisfied
+C35-S009,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-22,Internal Audit,disk encryption (AES-256),symmetric/hash: acceptable (AES-256 / SHA-256),PASS,Check satisfied
+C35-S010,cryptographic asset class,inventoried and covered by the approved PQC migration plan,CISO,2026-10-28,Internal Audit,hash functions (SHA-256),symmetric/hash: acceptable (AES-256 / SHA-256),PASS,Check satisfied

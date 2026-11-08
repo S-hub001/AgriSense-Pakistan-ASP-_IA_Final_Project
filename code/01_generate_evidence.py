@@ -11,6 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EV = os.path.join(ROOT, "evidence")
 os.makedirs(EV, exist_ok=True)
 rng = random.Random(2026)
+def seed_for(cid):
+    global rng
+    rng = random.Random(f"asp-2026-{cid}")
 START, END = dt.date(2026, 10, 15), dt.date(2026, 11, 5)
 OWNER = {c[0]: c[3] for c in D.CONTROLS}
 
@@ -28,7 +31,7 @@ FAIL_NOTE = {
  "C25":"Approval recorded after the action was executed","C27":"Hourly incremental job failed once and re-ran",
  "C28":"Recovery time exceeded target (OT monitoring server rebuild)","C29":"Failover step exceeded planned time",
  "C31":"Use case implemented but not yet tuned","C33":"Staff member failed phishing simulation; retraining assigned",
- "C34":"Signature verified but BOM entry incomplete","C35":"No migration plan yet for this algorithm class",
+ "C34":"Signature verified but BOM entry incomplete","C35":"No migration plan yet for this algorithm class","C39":"Playbook step not yet exercised in a tabletop (second scenario scheduled)",
  "C37":"Asset found in field survey, not yet in inventory",
 }
 PASS_NOTE = "Check satisfied"
@@ -47,10 +50,11 @@ def detail(cid, i, fail):
     if cid == "C25":  return {"recommendation": f"IRR-{600+i}", "approver": f"agronomist{rng.randint(1,4)}", "approved_before_action": "no" if fail else "yes"}
     if cid == "C28":  return {"system": rng.choice(["OT config","IoT gateway config","Identity","Ops DB","Cloud platform"]) if not fail else "OT monitoring server rebuild", "target_h": 2.0, "actual_h": 2.3 if fail else round(rng.uniform(0.4, 1.8), 1)}
     if cid == "C29":  return {"step": f"failover step {i+1}", "planned_min": 15, "actual_min": 22 if fail else rng.randint(6, 15)}
-    if cid == "C35":  return {"algorithm_class": ["RSA-2048 certificates","ECDH TLS key exchange","VPN IKE (DH)","code-signing (ECDSA)","device certificates","SSH keys","JWT signing","backup encryption (AES-256)","disk encryption (AES-256)","hash functions (SHA-256)"][i % 10], "pq_status": "no plan" if fail else "symmetric/hash: acceptable"}
+    if cid == "C35":  return {"algorithm_class": ["RSA-2048 certificates","ECDH TLS key exchange","VPN IKE (DH)","code-signing (ECDSA)","device certificates","SSH keys","JWT signing","backup encryption (AES-256)","disk encryption (AES-256)","hash functions (SHA-256)"][i % 10], "pq_status": "no plan" if fail else ("symmetric/hash: acceptable (AES-256 / SHA-256)" if i % 10 in (7, 8, 9) else "inventoried; covered by approved PQC migration plan (docs/PQC_Migration_Plan.md)")}
     return {}
 
 def make(cid):
+    seed_for(cid)
     unit, check, n, k = D.SAMPLES[cid]
     fails = set(rng.sample(range(n), k))
     rows = []
@@ -88,7 +92,12 @@ def main():
                ("Group22_Assignment2.docx","A2 risk treatment, framework selection, control matrix, audit plan","C36"),
                ("Group22_Assignment3-1.pdf","A3 IAM, data classification, BIA/RTO/RPO, DR, incident scenario","C32,C29,C18,C02"),
                ("governance_structure.drawio","Governance structure diagram","C36")]
-    n = 38
+    docs_dir = os.path.join(ROOT, "docs")
+    n = 41
+    for fn, desc, ctl in (("PQC_Migration_Plan.md", "Approved PQC migration plan (C35)", "C35"), ("AI_Governance_Policy.md", "AI governance policy (C23, C25, C26, C38, C39)", "C23,C25,C26,C38,C39")):
+        d = os.path.join(docs_dir, fn)
+        if os.path.exists(d):
+            manifest.append((f"EV-{n}", ctl, f"../docs/{fn}", desc, sha(d))); n += 1
     for fn, desc, ctl in srcdocs:
         s = os.path.join("/mnt/user-data/uploads", fn)
         if os.path.exists(s):

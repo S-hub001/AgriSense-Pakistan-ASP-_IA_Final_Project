@@ -62,13 +62,15 @@ for i, r in enumerate(R["risks"], start=2):
     rows.append([r["id"], r["name"], r["asset"], r["L"], r["I"], f"=D{i}*E{i}",
                  f'=IF(F{i}>=20,"Critical",IF(F{i}>=15,"Very High",IF(F{i}>=10,"High",IF(F{i}>=5,"Medium","Low"))))',
                  r["treatment"], r["owner"], ", ".join(r["controls"]), round(r["ce_r"], 2), r["Lr"], r["Ir"], f"=L{i}*M{i}",
-                 f'=IF(N{i}>=20,"Critical",IF(N{i}>=15,"Very High",IF(N{i}>=10,"High",IF(N{i}>=5,"Medium","Low"))))', r["target"]])
+                 f'=IF(N{i}>=20,"Critical",IF(N{i}>=15,"Very High",IF(N{i}>=10,"High",IF(N{i}>=5,"Medium","Low"))))', r["target"], r["decision"], ", ".join(r["open_controls"]) or "-"])
 ws = sheet("Risks", ["ID", "Risk", "Asset", "Likelihood", "Impact", "Inherent score", "Inherent rating", "Treatment", "Owner",
-                     "Linked controls", "Control effect. (0-1)", "Residual L", "Residual I", "Residual score", "Residual rating", "Target (A2)"],
-           rows, [6, 52, 7, 9, 8, 9, 11, 22, 22, 26, 11, 9, 9, 9, 11, 9])
+                     "Linked controls", "Control effect. (0-1)", "Residual L", "Residual I", "Residual score", "Residual rating", "Target (A2)", "Residual decision", "Open control gaps"],
+           rows, [6, 52, 7, 9, 8, 9, 11, 22, 22, 26, 11, 9, 9, 9, 11, 9, 14, 14])
 n_r = len(rows) + 1
 for i in range(2, n_r + 1):
     for col in (4, 5, 12, 13): ws.cell(i, col).font = Font(name=F, size=10, color="0000FF")
+    v = ws.cell(i, 17).value
+    ws.cell(i, 17).fill = RED if v == "Mitigate" else (AMBER if v == "Monitor" else GREEN)
 
 # 4 Controls (formulas)
 rows = []

@@ -50,8 +50,8 @@ def dashboard():
     for i, r in enumerate(top):
         ax.text(2, 33 - i * 3.2, f"{i+1}. {r['id']} {r['name'][:52]}  -  {r['residual']} ({r['inherent']})", fontsize=8.2)
     ax.text(51, 37, "TOP 5 RECOMMENDATIONS", fontsize=10, fontweight="bold", color=NAVY)
-    recs = ["Close drone baseline and OT restore-time findings (C12, C28)", "Finish weekly AI drift reporting and input checks (C24)",
-            "Patch/retire out-of-date field firmware (C13)", "Approve and start PQC migration plan (C35)", "Keep PAM, vendor MFA and segmentation tested quarterly"]
+    open_c = [c for c in R["controls"].values() if c["status"] != "Effective"]
+    recs = [f"Close open gap {c['id']}: {c['name'][:58]}" for c in sorted(open_c, key=lambda c: c["rate"])[:4]] + ["Keep PAM, vendor MFA, segmentation and PQC plan tested quarterly"]
     for i, t in enumerate(recs):
         ax.text(52, 33 - i * 3.2, f"{i+1}. {t}", fontsize=8.2)
 

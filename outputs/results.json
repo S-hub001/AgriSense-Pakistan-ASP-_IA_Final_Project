@@ -24,7 +24,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C01-S008"
+    "C01-S059"
    ],
    "fail_note": "Account created 3 days earlier; MFA enrolment still pending"
   },
@@ -49,7 +49,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C02-S033"
+    "C02-S002"
    ],
    "fail_note": "Session checked out without ticket reference"
   },
@@ -97,8 +97,8 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C04-S047",
-    "C04-S052"
+    "C04-S036",
+    "C04-S053"
    ],
    "fail_note": "Access retained after role change; removed on audit request"
   },
@@ -195,8 +195,8 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C08-S044",
-    "C08-S062"
+    "C08-S021",
+    "C08-S063"
    ],
    "fail_note": "Rule older than 90 days without review"
   },
@@ -220,7 +220,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C09-S023"
+    "C09-S027"
    ],
    "fail_note": "Host logging gap of 2 days (collector restarted)"
   },
@@ -242,7 +242,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C10-S016"
+    "C10-S041"
    ],
    "fail_note": "Device still on batch certificate; unique cert scheduled"
   },
@@ -266,7 +266,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C11-S027"
+    "C11-S022"
    ],
    "fail_note": "Second sensor installed but comparison alert not enabled"
   },
@@ -289,8 +289,8 @@
    "status": "Partially effective",
    "maturity": 2,
    "fail_ids": [
-    "C12-S009",
-    "C12-S010"
+    "C12-S002",
+    "C12-S003"
    ],
    "fail_note": "Configuration drift from baseline (geofence / storage encryption)"
   },
@@ -314,11 +314,11 @@
    "status": "Partially effective",
    "maturity": 2,
    "fail_ids": [
-    "C13-S001",
-    "C13-S006",
-    "C13-S025",
-    "C13-S027",
-    "C13-S036"
+    "C13-S011",
+    "C13-S018",
+    "C13-S021",
+    "C13-S026",
+    "C13-S046"
    ],
    "fail_note": "Firmware two versions behind; exception not yet approved"
   },
@@ -364,7 +364,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C15-S043"
+    "C15-S032"
    ],
    "fail_note": "Storage bucket missing one baseline tag/setting"
   },
@@ -411,7 +411,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C17-S020"
+    "C17-S012"
    ],
    "fail_note": "Database account missing from last access-list review"
   },
@@ -434,7 +434,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C18-S028"
+    "C18-S032"
    ],
    "fail_note": "Data set not yet labelled"
   },
@@ -499,7 +499,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C21-S039"
+    "C21-S019"
    ],
    "fail_note": "Emergency change applied before commit; drift alert raised and closed"
   },
@@ -558,15 +558,13 @@
     "AIRMF:MANAGE-4.1"
    ],
    "policy": "Data entering the crop engine is range checked and weekly drift reports compare production behaviour with the approved baseline.",
-   "n": 20,
-   "fails": 3,
-   "rate": 0.85,
-   "status": "Partially effective",
-   "maturity": 2,
+   "n": 24,
+   "fails": 1,
+   "rate": 0.9583333333333334,
+   "status": "Effective",
+   "maturity": 3,
    "fail_ids": [
-    "C24-S002",
-    "C24-S006",
-    "C24-S008"
+    "C24-S016"
    ],
    "fail_note": "Weekly drift report issued late / input check disabled"
   },
@@ -589,7 +587,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C25-S005"
+    "C25-S027"
    ],
    "fail_note": "Approval recorded after the action was executed"
   },
@@ -603,7 +601,8 @@
    ],
    "refs": [
     "AIRMF:MEASURE-2.7",
-    "AIRMF:GOVERN-6.1"
+    "AIRMF:GOVERN-6.1",
+    "AIRMF:MEASURE-2.10"
    ],
    "policy": "Text sent to the language model is stripped of confidential data, scanned for hidden instructions, and every prompt and answer is logged.",
    "n": 40,
@@ -613,6 +612,53 @@
    "maturity": 3,
    "fail_ids": [],
    "fail_note": ""
+  },
+  "C38": {
+   "id": "C38",
+   "name": "AI governance policy, legal/regulatory mapping and use-case documentation",
+   "domain": "AI governance",
+   "owner": "AI/Data Science Lead",
+   "risks": [
+    "R06",
+    "R21"
+   ],
+   "refs": [
+    "AIRMF:GOVERN-1.1",
+    "AIRMF:GOVERN-1.2",
+    "AIRMF:MAP-1.1"
+   ],
+   "policy": "An approved AI policy sets trustworthy-AI principles, lists the laws that apply to each AI system and documents purpose, users and impact for every use case.",
+   "n": 12,
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
+  },
+  "C39": {
+   "id": "C39",
+   "name": "AI incident reporting route and exercised AI incident playbook",
+   "domain": "AI governance",
+   "owner": "CISO / AI Lead",
+   "risks": [
+    "R06",
+    "R21"
+   ],
+   "refs": [
+    "AIRMF:MANAGE-4.3"
+   ],
+   "policy": "AI errors and incidents are reported through the security incident route and the AI playbook is exercised in tabletop scenarios.",
+   "n": 10,
+   "fails": 2,
+   "rate": 0.8,
+   "status": "Partially effective",
+   "maturity": 2,
+   "fail_ids": [
+    "C39-S003",
+    "C39-S007"
+   ],
+   "fail_note": "Playbook step not yet exercised in a tabletop (second scenario scheduled)"
   },
   "C27": {
    "id": "C27",
@@ -635,7 +681,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C27-S044"
+    "C27-S012"
    ],
    "fail_note": "Hourly incremental job failed once and re-ran"
   },
@@ -657,8 +703,8 @@
    "status": "Partially effective",
    "maturity": 2,
    "fail_ids": [
-    "C28-S008",
-    "C28-S011"
+    "C28-S007",
+    "C28-S008"
    ],
    "fail_note": "Recovery time exceeded target (OT monitoring server rebuild)"
   },
@@ -684,7 +730,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C29-S014"
+    "C29-S009"
    ],
    "fail_note": "Failover step exceeded planned time"
   },
@@ -728,7 +774,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C31-S022"
+    "C31-S012"
    ],
    "fail_note": "Use case implemented but not yet tuned"
   },
@@ -778,9 +824,9 @@
    "status": "Effective",
    "maturity": 4,
    "fail_ids": [
-    "C33-S020",
-    "C33-S026",
-    "C33-S064"
+    "C33-S049",
+    "C33-S095",
+    "C33-S097"
    ],
    "fail_note": "Staff member failed phishing simulation; retraining assigned"
   },
@@ -803,7 +849,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C34-S016"
+    "C34-S003"
    ],
    "fail_note": "Signature verified but BOM entry incomplete"
   },
@@ -820,18 +866,12 @@
    ],
    "policy": "All cryptographic algorithms, certificates and key lengths are inventoried and a post-quantum migration plan is approved.",
    "n": 10,
-   "fails": 5,
-   "rate": 0.5,
-   "status": "Ineffective",
-   "maturity": 1,
-   "fail_ids": [
-    "C35-S002",
-    "C35-S003",
-    "C35-S004",
-    "C35-S008",
-    "C35-S009"
-   ],
-   "fail_note": "No migration plan yet for this algorithm class"
+   "fails": 0,
+   "rate": 1.0,
+   "status": "Effective",
+   "maturity": 3,
+   "fail_ids": [],
+   "fail_note": ""
   },
   "C36": {
    "id": "C36",
@@ -903,7 +943,7 @@
    "status": "Effective",
    "maturity": 3,
    "fail_ids": [
-    "C37-S025"
+    "C37-S038"
    ],
    "fail_note": "Asset found in field survey, not yet in inventory"
   }
@@ -1577,10 +1617,8 @@
    "controls": [
     "C24"
    ],
-   "result": "Not satisfied",
-   "blockers": [
-    "C24"
-   ]
+   "result": "Satisfied",
+   "blockers": []
   },
   {
    "key": "AIRMF:MANAGE-4.1",
@@ -1590,10 +1628,8 @@
    "controls": [
     "C24"
    ],
-   "result": "Not satisfied",
-   "blockers": [
-    "C24"
-   ]
+   "result": "Satisfied",
+   "blockers": []
   },
   {
    "key": "AIRMF:GOVERN-3.2",
@@ -1627,6 +1663,63 @@
    ],
    "result": "Satisfied",
    "blockers": []
+  },
+  {
+   "key": "AIRMF:MEASURE-2.10",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "MEASURE 2.10",
+   "title": "Privacy risk of AI examined",
+   "controls": [
+    "C26"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:GOVERN-1.1",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "GOVERN 1.1",
+   "title": "Legal and regulatory requirements for AI",
+   "controls": [
+    "C38"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:GOVERN-1.2",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "GOVERN 1.2",
+   "title": "Trustworthy AI in policies",
+   "controls": [
+    "C38"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:MAP-1.1",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "MAP 1.1",
+   "title": "AI intended purpose and context documented",
+   "controls": [
+    "C38"
+   ],
+   "result": "Satisfied",
+   "blockers": []
+  },
+  {
+   "key": "AIRMF:MANAGE-4.3",
+   "framework": "NIST AI RMF 1.0",
+   "clause": "MANAGE 4.3",
+   "title": "AI incidents communicated and exercised",
+   "controls": [
+    "C39"
+   ],
+   "result": "Not satisfied",
+   "blockers": [
+    "C39"
+   ]
   },
   {
    "key": "CIS:11.2",
@@ -1847,10 +1940,8 @@
    "controls": [
     "C35"
    ],
-   "result": "Not satisfied",
-   "blockers": [
-    "C35"
-   ]
+   "result": "Satisfied",
+   "blockers": []
   },
   {
    "key": "ISO:6.1.3",
@@ -1941,14 +2032,14 @@
    "blockers": []
   }
  ],
- "compliance": 90.22,
- "sat": 83,
- "total_req": 92,
+ "compliance": 92.78,
+ "sat": 90,
+ "total_req": 97,
  "by_fw": {
   "ISO/IEC 27001:2022": {
-   "sat": 21,
+   "sat": 22,
    "total": 24,
-   "pct": 87.5
+   "pct": 91.66666666666667
   },
   "CIS Controls v8": {
    "sat": 19,
@@ -1981,14 +2072,14 @@
    "pct": 100.0
   },
   "NIST AI RMF 1.0": {
-   "sat": 4,
-   "total": 6,
-   "pct": 66.66666666666667
+   "sat": 10,
+   "total": 11,
+   "pct": 90.9090909090909
   }
  },
- "ce": 86.49,
- "eff": 32,
- "n_ctl": 37,
+ "ce": 89.74,
+ "eff": 35,
+ "n_ctl": 39,
  "risks": [
   {
    "id": "R01",
@@ -2011,10 +2102,12 @@
     "C37"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "OT"
+   "residual": 4,
+   "domain": "OT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R02",
@@ -2034,10 +2127,12 @@
     "C37"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "OT"
+   "residual": 4,
+   "domain": "OT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R03",
@@ -2056,10 +2151,12 @@
     "C37"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "IoT"
+   "residual": 3,
+   "domain": "IoT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R04",
@@ -2078,10 +2175,12 @@
     "C37"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "IoT"
+   "residual": 3,
+   "domain": "IoT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R05",
@@ -2101,10 +2200,12 @@
     "C15"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "Cloud"
+   "residual": 4,
+   "domain": "Cloud",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R06",
@@ -2121,13 +2222,19 @@
    "controls": [
     "C23",
     "C24",
-    "C25"
+    "C25",
+    "C38",
+    "C39"
    ],
-   "ce_r": 0.8333333333333334,
-   "Lr": 2,
+   "ce_r": 0.9,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "AI"
+   "residual": 4,
+   "domain": "AI",
+   "open_controls": [
+    "C39"
+   ],
+   "decision": "Monitor"
   },
   {
    "id": "R07",
@@ -2147,10 +2254,12 @@
     "C18"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "IT"
+   "residual": 4,
+   "domain": "IT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R08",
@@ -2170,10 +2279,12 @@
     "C33"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "IT"
+   "residual": 3,
+   "domain": "IT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R09",
@@ -2196,10 +2307,12 @@
     "C33"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "IT"
+   "residual": 4,
+   "domain": "IT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R10",
@@ -2219,10 +2332,12 @@
     "C31"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "IT"
+   "residual": 4,
+   "domain": "IT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R11",
@@ -2243,10 +2358,14 @@
     "C32"
    ],
    "ce_r": 0.875,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "IT"
+   "residual": 3,
+   "domain": "IT",
+   "open_controls": [
+    "C28"
+   ],
+   "decision": "Mitigate"
   },
   {
    "id": "R12",
@@ -2264,10 +2383,14 @@
     "C12"
    ],
    "ce_r": 0.5,
-   "Lr": 3,
+   "Lr": 2,
    "Ir": 4,
-   "residual": 12,
-   "domain": "IoT"
+   "residual": 8,
+   "domain": "IoT",
+   "open_controls": [
+    "C12"
+   ],
+   "decision": "Mitigate"
   },
   {
    "id": "R13",
@@ -2285,10 +2408,12 @@
     "C20"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "Cloud"
+   "residual": 3,
+   "domain": "Cloud",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R14",
@@ -2307,10 +2432,12 @@
     "C21"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "IT"
+   "residual": 4,
+   "domain": "IT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R15",
@@ -2330,10 +2457,12 @@
     "C22"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "IT"
+   "residual": 4,
+   "domain": "IT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R16",
@@ -2352,10 +2481,12 @@
     "C37"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "IoT"
+   "residual": 3,
+   "domain": "IoT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R17",
@@ -2378,10 +2509,12 @@
     "C32"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "OT"
+   "residual": 3,
+   "domain": "OT",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R18",
@@ -2399,10 +2532,12 @@
     "C15"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 3,
-   "residual": 6,
-   "domain": "Cloud"
+   "residual": 3,
+   "domain": "Cloud",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R19",
@@ -2425,7 +2560,11 @@
    "Lr": 2,
    "Ir": 3,
    "residual": 6,
-   "domain": "OT"
+   "domain": "OT",
+   "open_controls": [
+    "C13"
+   ],
+   "decision": "Mitigate"
   },
   {
    "id": "R20",
@@ -2444,10 +2583,12 @@
     "C34"
    ],
    "ce_r": 1.0,
-   "Lr": 2,
+   "Lr": 1,
    "Ir": 4,
-   "residual": 8,
-   "domain": "Supply chain"
+   "residual": 4,
+   "domain": "Supply chain",
+   "open_controls": [],
+   "decision": "Accept"
   },
   {
    "id": "R21",
@@ -2464,13 +2605,19 @@
    "controls": [
     "C23",
     "C25",
-    "C26"
+    "C26",
+    "C38",
+    "C39"
    ],
-   "ce_r": 1.0,
-   "Lr": 2,
+   "ce_r": 0.9,
+   "Lr": 1,
    "Ir": 2,
-   "residual": 4,
-   "domain": "AI"
+   "residual": 2,
+   "domain": "AI",
+   "open_controls": [
+    "C39"
+   ],
+   "decision": "Monitor"
   },
   {
    "id": "R22",
@@ -2487,30 +2634,32 @@
    "controls": [
     "C35"
    ],
-   "ce_r": 0.0,
-   "Lr": 2,
-   "Ir": 4,
-   "residual": 8,
-   "domain": "Crypto"
+   "ce_r": 1.0,
+   "Lr": 1,
+   "Ir": 3,
+   "residual": 3,
+   "domain": "Crypto",
+   "open_controls": [],
+   "decision": "Accept"
   }
  ],
- "avg_residual": 7.18,
+ "avg_residual": 3.77,
  "avg_inherent": 14.95,
  "hi_inherent": 20,
- "hi_residual": 1,
+ "hi_residual": 0,
  "maturity": {
   "Governance": 3.7,
   "Risk Management": 3.3,
   "IAM": 3.0,
-  "Data Protection": 2.8,
+  "Data Protection": 3.2,
   "Incident Response": 3.3,
   "BC/DR": 2.7,
-  "AI Governance": 2.8,
+  "AI Governance": 3.0,
   "OT Security": 2.8,
   "Supply Chain": 3.0,
   "Audit": 3.5
  },
- "gov_maturity": 3.09,
+ "gov_maturity": 3.15,
  "dims": {
   "Governance": [
    "C36",
@@ -2576,9 +2725,9 @@
   "BC/DR": 92.2,
   "Incident Response": 98.6
  },
- "ai_obtained": 34,
+ "ai_obtained": 38,
  "ai_max": 40,
- "ai_readiness": 8.5,
+ "ai_readiness": 9.5,
  "findings": [
   {
    "id": "F01",
@@ -2602,12 +2751,12 @@
   },
   {
    "id": "F03",
-   "control": "C24",
-   "title": "AI input validation and drift monitoring",
+   "control": "C39",
+   "title": "AI incident reporting route and exercised AI incident playbook",
    "type": "Finding",
    "rating": "Partially compliant",
-   "detail": "3 of 20 samples failed (85.0% pass). Weekly drift report issued late / input check disabled",
-   "owner": "AI/Data Science Lead",
+   "detail": "2 of 10 samples failed (80.0% pass). Playbook step not yet exercised in a tabletop (second scenario scheduled)",
+   "owner": "CISO / AI Lead",
    "due": "2027-02-04"
   },
   {
@@ -2622,16 +2771,6 @@
   },
   {
    "id": "F05",
-   "control": "C35",
-   "title": "Cryptographic inventory and post-quantum migration plan",
-   "type": "Finding",
-   "rating": "Non-compliant",
-   "detail": "5 of 10 samples failed (50.0% pass). No migration plan yet for this algorithm class",
-   "owner": "CISO",
-   "due": "2026-12-06"
-  },
-  {
-   "id": "F06",
    "control": "C01",
    "title": "MFA for remote, privileged, cloud and email access",
    "type": "Observation",
@@ -2641,7 +2780,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F07",
+   "id": "F06",
    "control": "C02",
    "title": "PAM vault, check-out, just-in-time elevation, session recording",
    "type": "Observation",
@@ -2651,7 +2790,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F08",
+   "id": "F07",
    "control": "C04",
    "title": "RBAC role matrix and periodic access review",
    "type": "Observation",
@@ -2661,7 +2800,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F09",
+   "id": "F08",
    "control": "C08",
    "title": "OT/IT segmentation and firewall rule review",
    "type": "Observation",
@@ -2671,7 +2810,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F10",
+   "id": "F09",
    "control": "C09",
    "title": "OT monitoring server logging to SIEM and allow-listing",
    "type": "Observation",
@@ -2681,7 +2820,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F11",
+   "id": "F10",
    "control": "C10",
    "title": "IoT gateway device certificates, no default credentials",
    "type": "Observation",
@@ -2691,7 +2830,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F12",
+   "id": "F11",
    "control": "C11",
    "title": "Sensor redundancy and anomaly validation",
    "type": "Observation",
@@ -2701,7 +2840,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F13",
+   "id": "F12",
    "control": "C15",
    "title": "Cloud security posture management and shared-responsibility baseline",
    "type": "Observation",
@@ -2711,7 +2850,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F14",
+   "id": "F13",
    "control": "C17",
    "title": "Database activity monitoring and least-privilege data access",
    "type": "Observation",
@@ -2721,7 +2860,7 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F15",
+   "id": "F14",
    "control": "C18",
    "title": "Data classification and labelling",
    "type": "Observation",
@@ -2731,13 +2870,23 @@
    "due": "2027-02-04"
   },
   {
-   "id": "F16",
+   "id": "F15",
    "control": "C21",
    "title": "Firewall policy in version control with drift alerts",
    "type": "Observation",
    "rating": "Compliant (observation)",
    "detail": "1 of 45 samples failed (97.8% pass). Emergency change applied before commit; drift alert raised and closed",
    "owner": "CISO / IT Manager",
+   "due": "2027-02-04"
+  },
+  {
+   "id": "F16",
+   "control": "C24",
+   "title": "AI input validation and drift monitoring",
+   "type": "Observation",
+   "rating": "Compliant (observation)",
+   "detail": "1 of 24 samples failed (95.8% pass). Weekly drift report issued late / input check disabled",
+   "owner": "AI/Data Science Lead",
    "due": "2027-02-04"
   },
   {
@@ -2812,11 +2961,11 @@
   }
  ],
  "n_findings": 23,
- "n_formal": 5,
+ "n_formal": 4,
  "crit_gaps": [
   "C12",
   "C13",
-  "C24",
+  "C39",
   "C28"
  ],
  "bcdr": [

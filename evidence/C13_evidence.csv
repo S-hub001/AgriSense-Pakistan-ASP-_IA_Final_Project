@@ -1,61 +1,61 @@
 sample_id,sample_unit,check,owner,date_tested,tester,device,firmware,exception,result,note
-C13-S001,device,firmware current or exception approved,OT Engineering Manager,2026-10-29,Internal Audit,FW-000,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
-C13-S002,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-001,current,n/a,PASS,Check satisfied
-C13-S003,device,firmware current or exception approved,OT Engineering Manager,2026-11-03,Internal Audit,FW-002,current,n/a,PASS,Check satisfied
-C13-S004,device,firmware current or exception approved,OT Engineering Manager,2026-10-20,Internal Audit,FW-003,current,n/a,PASS,Check satisfied
-C13-S005,device,firmware current or exception approved,OT Engineering Manager,2026-10-20,Internal Audit,FW-004,current,n/a,PASS,Check satisfied
-C13-S006,device,firmware current or exception approved,OT Engineering Manager,2026-10-22,Internal Audit,FW-005,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
-C13-S007,device,firmware current or exception approved,OT Engineering Manager,2026-10-20,Internal Audit,FW-006,current,n/a,PASS,Check satisfied
-C13-S008,device,firmware current or exception approved,OT Engineering Manager,2026-11-01,Internal Audit,FW-007,current,n/a,PASS,Check satisfied
-C13-S009,device,firmware current or exception approved,OT Engineering Manager,2026-10-21,Internal Audit,FW-008,current,n/a,PASS,Check satisfied
-C13-S010,device,firmware current or exception approved,OT Engineering Manager,2026-10-31,Internal Audit,FW-009,current,n/a,PASS,Check satisfied
-C13-S011,device,firmware current or exception approved,OT Engineering Manager,2026-10-25,Internal Audit,FW-010,current,n/a,PASS,Check satisfied
+C13-S001,device,firmware current or exception approved,OT Engineering Manager,2026-10-28,Internal Audit,FW-000,current,n/a,PASS,Check satisfied
+C13-S002,device,firmware current or exception approved,OT Engineering Manager,2026-10-17,Internal Audit,FW-001,current,n/a,PASS,Check satisfied
+C13-S003,device,firmware current or exception approved,OT Engineering Manager,2026-10-31,Internal Audit,FW-002,current,n/a,PASS,Check satisfied
+C13-S004,device,firmware current or exception approved,OT Engineering Manager,2026-10-28,Internal Audit,FW-003,current,n/a,PASS,Check satisfied
+C13-S005,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-004,current,n/a,PASS,Check satisfied
+C13-S006,device,firmware current or exception approved,OT Engineering Manager,2026-10-16,Internal Audit,FW-005,current,n/a,PASS,Check satisfied
+C13-S007,device,firmware current or exception approved,OT Engineering Manager,2026-11-03,Internal Audit,FW-006,current,n/a,PASS,Check satisfied
+C13-S008,device,firmware current or exception approved,OT Engineering Manager,2026-11-04,Internal Audit,FW-007,current,n/a,PASS,Check satisfied
+C13-S009,device,firmware current or exception approved,OT Engineering Manager,2026-10-31,Internal Audit,FW-008,current,n/a,PASS,Check satisfied
+C13-S010,device,firmware current or exception approved,OT Engineering Manager,2026-10-25,Internal Audit,FW-009,current,n/a,PASS,Check satisfied
+C13-S011,device,firmware current or exception approved,OT Engineering Manager,2026-10-17,Internal Audit,FW-010,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
 C13-S012,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-011,current,n/a,PASS,Check satisfied
-C13-S013,device,firmware current or exception approved,OT Engineering Manager,2026-10-23,Internal Audit,FW-012,current,n/a,PASS,Check satisfied
-C13-S014,device,firmware current or exception approved,OT Engineering Manager,2026-11-04,Internal Audit,FW-013,current,n/a,PASS,Check satisfied
-C13-S015,device,firmware current or exception approved,OT Engineering Manager,2026-11-04,Internal Audit,FW-014,current,n/a,PASS,Check satisfied
-C13-S016,device,firmware current or exception approved,OT Engineering Manager,2026-10-20,Internal Audit,FW-015,current,n/a,PASS,Check satisfied
-C13-S017,device,firmware current or exception approved,OT Engineering Manager,2026-10-29,Internal Audit,FW-016,current,n/a,PASS,Check satisfied
-C13-S018,device,firmware current or exception approved,OT Engineering Manager,2026-10-17,Internal Audit,FW-017,current,n/a,PASS,Check satisfied
-C13-S019,device,firmware current or exception approved,OT Engineering Manager,2026-10-15,Internal Audit,FW-018,current,n/a,PASS,Check satisfied
-C13-S020,device,firmware current or exception approved,OT Engineering Manager,2026-10-26,Internal Audit,FW-019,current,n/a,PASS,Check satisfied
-C13-S021,device,firmware current or exception approved,OT Engineering Manager,2026-10-17,Internal Audit,FW-020,current,n/a,PASS,Check satisfied
-C13-S022,device,firmware current or exception approved,OT Engineering Manager,2026-10-19,Internal Audit,FW-021,current,n/a,PASS,Check satisfied
-C13-S023,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-022,current,n/a,PASS,Check satisfied
-C13-S024,device,firmware current or exception approved,OT Engineering Manager,2026-10-31,Internal Audit,FW-023,current,n/a,PASS,Check satisfied
-C13-S025,device,firmware current or exception approved,OT Engineering Manager,2026-10-22,Internal Audit,FW-024,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
-C13-S026,device,firmware current or exception approved,OT Engineering Manager,2026-10-30,Internal Audit,FW-025,current,n/a,PASS,Check satisfied
-C13-S027,device,firmware current or exception approved,OT Engineering Manager,2026-10-19,Internal Audit,FW-026,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
-C13-S028,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-027,current,n/a,PASS,Check satisfied
-C13-S029,device,firmware current or exception approved,OT Engineering Manager,2026-10-25,Internal Audit,FW-028,current,n/a,PASS,Check satisfied
-C13-S030,device,firmware current or exception approved,OT Engineering Manager,2026-10-20,Internal Audit,FW-029,current,n/a,PASS,Check satisfied
-C13-S031,device,firmware current or exception approved,OT Engineering Manager,2026-10-30,Internal Audit,FW-030,current,n/a,PASS,Check satisfied
-C13-S032,device,firmware current or exception approved,OT Engineering Manager,2026-11-01,Internal Audit,FW-031,current,n/a,PASS,Check satisfied
-C13-S033,device,firmware current or exception approved,OT Engineering Manager,2026-10-18,Internal Audit,FW-032,current,n/a,PASS,Check satisfied
-C13-S034,device,firmware current or exception approved,OT Engineering Manager,2026-10-19,Internal Audit,FW-033,current,n/a,PASS,Check satisfied
-C13-S035,device,firmware current or exception approved,OT Engineering Manager,2026-10-15,Internal Audit,FW-034,current,n/a,PASS,Check satisfied
-C13-S036,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-035,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
-C13-S037,device,firmware current or exception approved,OT Engineering Manager,2026-10-17,Internal Audit,FW-036,current,n/a,PASS,Check satisfied
-C13-S038,device,firmware current or exception approved,OT Engineering Manager,2026-10-30,Internal Audit,FW-037,current,n/a,PASS,Check satisfied
-C13-S039,device,firmware current or exception approved,OT Engineering Manager,2026-11-04,Internal Audit,FW-038,current,n/a,PASS,Check satisfied
-C13-S040,device,firmware current or exception approved,OT Engineering Manager,2026-10-28,Internal Audit,FW-039,current,n/a,PASS,Check satisfied
-C13-S041,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-040,current,n/a,PASS,Check satisfied
-C13-S042,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-041,current,n/a,PASS,Check satisfied
-C13-S043,device,firmware current or exception approved,OT Engineering Manager,2026-10-25,Internal Audit,FW-042,current,n/a,PASS,Check satisfied
-C13-S044,device,firmware current or exception approved,OT Engineering Manager,2026-10-31,Internal Audit,FW-043,current,n/a,PASS,Check satisfied
-C13-S045,device,firmware current or exception approved,OT Engineering Manager,2026-10-26,Internal Audit,FW-044,current,n/a,PASS,Check satisfied
-C13-S046,device,firmware current or exception approved,OT Engineering Manager,2026-10-17,Internal Audit,FW-045,current,n/a,PASS,Check satisfied
-C13-S047,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-046,current,n/a,PASS,Check satisfied
+C13-S013,device,firmware current or exception approved,OT Engineering Manager,2026-10-16,Internal Audit,FW-012,current,n/a,PASS,Check satisfied
+C13-S014,device,firmware current or exception approved,OT Engineering Manager,2026-10-29,Internal Audit,FW-013,current,n/a,PASS,Check satisfied
+C13-S015,device,firmware current or exception approved,OT Engineering Manager,2026-10-26,Internal Audit,FW-014,current,n/a,PASS,Check satisfied
+C13-S016,device,firmware current or exception approved,OT Engineering Manager,2026-10-21,Internal Audit,FW-015,current,n/a,PASS,Check satisfied
+C13-S017,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-016,current,n/a,PASS,Check satisfied
+C13-S018,device,firmware current or exception approved,OT Engineering Manager,2026-11-03,Internal Audit,FW-017,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
+C13-S019,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-018,current,n/a,PASS,Check satisfied
+C13-S020,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-019,current,n/a,PASS,Check satisfied
+C13-S021,device,firmware current or exception approved,OT Engineering Manager,2026-10-24,Internal Audit,FW-020,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
+C13-S022,device,firmware current or exception approved,OT Engineering Manager,2026-10-23,Internal Audit,FW-021,current,n/a,PASS,Check satisfied
+C13-S023,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-022,current,n/a,PASS,Check satisfied
+C13-S024,device,firmware current or exception approved,OT Engineering Manager,2026-10-25,Internal Audit,FW-023,current,n/a,PASS,Check satisfied
+C13-S025,device,firmware current or exception approved,OT Engineering Manager,2026-10-21,Internal Audit,FW-024,current,n/a,PASS,Check satisfied
+C13-S026,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-025,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
+C13-S027,device,firmware current or exception approved,OT Engineering Manager,2026-10-18,Internal Audit,FW-026,current,n/a,PASS,Check satisfied
+C13-S028,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-027,current,n/a,PASS,Check satisfied
+C13-S029,device,firmware current or exception approved,OT Engineering Manager,2026-10-21,Internal Audit,FW-028,current,n/a,PASS,Check satisfied
+C13-S030,device,firmware current or exception approved,OT Engineering Manager,2026-10-24,Internal Audit,FW-029,current,n/a,PASS,Check satisfied
+C13-S031,device,firmware current or exception approved,OT Engineering Manager,2026-10-31,Internal Audit,FW-030,current,n/a,PASS,Check satisfied
+C13-S032,device,firmware current or exception approved,OT Engineering Manager,2026-10-21,Internal Audit,FW-031,current,n/a,PASS,Check satisfied
+C13-S033,device,firmware current or exception approved,OT Engineering Manager,2026-10-30,Internal Audit,FW-032,current,n/a,PASS,Check satisfied
+C13-S034,device,firmware current or exception approved,OT Engineering Manager,2026-10-22,Internal Audit,FW-033,current,n/a,PASS,Check satisfied
+C13-S035,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-034,current,n/a,PASS,Check satisfied
+C13-S036,device,firmware current or exception approved,OT Engineering Manager,2026-10-15,Internal Audit,FW-035,current,n/a,PASS,Check satisfied
+C13-S037,device,firmware current or exception approved,OT Engineering Manager,2026-10-18,Internal Audit,FW-036,current,n/a,PASS,Check satisfied
+C13-S038,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-037,current,n/a,PASS,Check satisfied
+C13-S039,device,firmware current or exception approved,OT Engineering Manager,2026-10-23,Internal Audit,FW-038,current,n/a,PASS,Check satisfied
+C13-S040,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-039,current,n/a,PASS,Check satisfied
+C13-S041,device,firmware current or exception approved,OT Engineering Manager,2026-10-26,Internal Audit,FW-040,current,n/a,PASS,Check satisfied
+C13-S042,device,firmware current or exception approved,OT Engineering Manager,2026-10-29,Internal Audit,FW-041,current,n/a,PASS,Check satisfied
+C13-S043,device,firmware current or exception approved,OT Engineering Manager,2026-11-03,Internal Audit,FW-042,current,n/a,PASS,Check satisfied
+C13-S044,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-043,current,n/a,PASS,Check satisfied
+C13-S045,device,firmware current or exception approved,OT Engineering Manager,2026-10-23,Internal Audit,FW-044,current,n/a,PASS,Check satisfied
+C13-S046,device,firmware current or exception approved,OT Engineering Manager,2026-10-22,Internal Audit,FW-045,n-2,none,FAIL,Firmware two versions behind; exception not yet approved
+C13-S047,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-046,current,n/a,PASS,Check satisfied
 C13-S048,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-047,current,n/a,PASS,Check satisfied
-C13-S049,device,firmware current or exception approved,OT Engineering Manager,2026-10-15,Internal Audit,FW-048,current,n/a,PASS,Check satisfied
-C13-S050,device,firmware current or exception approved,OT Engineering Manager,2026-11-04,Internal Audit,FW-049,current,n/a,PASS,Check satisfied
-C13-S051,device,firmware current or exception approved,OT Engineering Manager,2026-10-23,Internal Audit,FW-050,current,n/a,PASS,Check satisfied
-C13-S052,device,firmware current or exception approved,OT Engineering Manager,2026-10-22,Internal Audit,FW-051,current,n/a,PASS,Check satisfied
+C13-S049,device,firmware current or exception approved,OT Engineering Manager,2026-10-24,Internal Audit,FW-048,current,n/a,PASS,Check satisfied
+C13-S050,device,firmware current or exception approved,OT Engineering Manager,2026-10-22,Internal Audit,FW-049,current,n/a,PASS,Check satisfied
+C13-S051,device,firmware current or exception approved,OT Engineering Manager,2026-10-19,Internal Audit,FW-050,current,n/a,PASS,Check satisfied
+C13-S052,device,firmware current or exception approved,OT Engineering Manager,2026-10-30,Internal Audit,FW-051,current,n/a,PASS,Check satisfied
 C13-S053,device,firmware current or exception approved,OT Engineering Manager,2026-10-18,Internal Audit,FW-052,current,n/a,PASS,Check satisfied
-C13-S054,device,firmware current or exception approved,OT Engineering Manager,2026-10-27,Internal Audit,FW-053,current,n/a,PASS,Check satisfied
-C13-S055,device,firmware current or exception approved,OT Engineering Manager,2026-10-22,Internal Audit,FW-054,current,n/a,PASS,Check satisfied
-C13-S056,device,firmware current or exception approved,OT Engineering Manager,2026-10-24,Internal Audit,FW-055,current,n/a,PASS,Check satisfied
-C13-S057,device,firmware current or exception approved,OT Engineering Manager,2026-11-03,Internal Audit,FW-056,current,n/a,PASS,Check satisfied
-C13-S058,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-057,current,n/a,PASS,Check satisfied
-C13-S059,device,firmware current or exception approved,OT Engineering Manager,2026-11-02,Internal Audit,FW-058,current,n/a,PASS,Check satisfied
-C13-S060,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-059,current,n/a,PASS,Check satisfied
+C13-S054,device,firmware current or exception approved,OT Engineering Manager,2026-10-21,Internal Audit,FW-053,current,n/a,PASS,Check satisfied
+C13-S055,device,firmware current or exception approved,OT Engineering Manager,2026-10-24,Internal Audit,FW-054,current,n/a,PASS,Check satisfied
+C13-S056,device,firmware current or exception approved,OT Engineering Manager,2026-11-05,Internal Audit,FW-055,current,n/a,PASS,Check satisfied
+C13-S057,device,firmware current or exception approved,OT Engineering Manager,2026-10-15,Internal Audit,FW-056,current,n/a,PASS,Check satisfied
+C13-S058,device,firmware current or exception approved,OT Engineering Manager,2026-10-30,Internal Audit,FW-057,current,n/a,PASS,Check satisfied
+C13-S059,device,firmware current or exception approved,OT Engineering Manager,2026-10-19,Internal Audit,FW-058,current,n/a,PASS,Check satisfied
+C13-S060,device,firmware current or exception approved,OT Engineering Manager,2026-10-31,Internal Audit,FW-059,current,n/a,PASS,Check satisfied
