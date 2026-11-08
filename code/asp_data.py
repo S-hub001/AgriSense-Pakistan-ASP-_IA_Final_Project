@@ -7,7 +7,7 @@ Baseline content comes from Group 22 Assignments 1-3.
 ASSESSMENT_DATE = "19-11-2026"
 ORG = "AgriSense Pakistan (ASP)"
 
-# ---------------------------------------------------------------- ASSETS (A1 + A3 additions)
+# ---------------------------------------------------------------- ASSETS 
 # id, name, owner, type, domain, criticality, description
 ASSETS = [
  ("A01","Smart Irrigation System","OT Engineering Manager","OT","OT",5,"Controls automated irrigation (PLCs, pump controllers)"),
