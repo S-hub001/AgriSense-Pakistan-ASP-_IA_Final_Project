@@ -4,7 +4,7 @@ All registers (asset, risk, control, compliance, evidence) are built from the st
 so every number in the report/dashboard is traceable to one place.
 Baseline content comes from Group 22 Assignments 1-3.
 """
-ASSESSMENT_DATE = "2026-11-06"
+ASSESSMENT_DATE = "19-11-2026"
 ORG = "AgriSense Pakistan (ASP)"
 
 # ---------------------------------------------------------------- ASSETS (A1 + A3 additions)
