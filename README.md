@@ -1,7 +1,7 @@
 # AgriSense Pakistan (ASP) - Enterprise Information Assurance, GRC & AI-Assisted Cybersecurity Program
 
-**Course:** Information Assurance - FAST National University of Computer & Emerging Sciences
-**Instructor:** Dr. Qaiser Shafi
+**Course:** Information Assurance - FAST National University of Computer & Emerging Sciences\
+**Instructor:** Dr. Qaiser Shafi\
 **Group 22:** 
 - Syeda Shanzay Shah (23I-2016)
 - Sukina Raveen (23I-2115)
