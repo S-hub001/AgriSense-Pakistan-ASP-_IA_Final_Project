@@ -2,7 +2,12 @@
 
 **Course:** Information Assurance - FAST National University of Computer & Emerging Sciences
 **Instructor:** Dr. Qaiser Shafi
-**Group 22:** Syeda Shanzay Shah (23I-2016), Sukina Raveen (23I-2115), Rania Muskan (23I-2057), Bareera Ahmed (23I-2104), Hajra Khalid (23I-2094)
+**Group 22:** 
+- Syeda Shanzay Shah (23I-2016)
+- Sukina Raveen (23I-2115)
+- Rania Muskan (23I-2057)
+- Bareera Ahmed (23I-2104)
+- Hajra Khalid (23I-2094)
 
 This repository is the final project. It combines Assignments 1 to 3 into one evidence-based assurance program and
 adds the final-project items: compliance assessment, audit, cloud/IoT/OT/AI/supply-chain assessment, PQC readiness,
