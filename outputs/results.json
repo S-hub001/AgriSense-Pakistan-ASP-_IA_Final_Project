@@ -1,5 +1,5 @@
 {
- "date": "2026-11-06",
+ "date": "19-11-2026",
  "controls": {
   "C01": {
    "id": "C01",
@@ -2737,7 +2737,7 @@
    "rating": "Partially compliant",
    "detail": "2 of 12 samples failed (83.3% pass). Configuration drift from baseline (geofence / storage encryption)",
    "owner": "Operations Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F02",
@@ -2747,7 +2747,7 @@
    "rating": "Partially compliant",
    "detail": "5 of 60 samples failed (91.7% pass). Firmware two versions behind; exception not yet approved",
    "owner": "OT Engineering Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F03",
@@ -2757,7 +2757,7 @@
    "rating": "Partially compliant",
    "detail": "2 of 10 samples failed (80.0% pass). Playbook step not yet exercised in a tabletop (second scenario scheduled)",
    "owner": "CISO / AI Lead",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F04",
@@ -2767,7 +2767,7 @@
    "rating": "Partially compliant",
    "detail": "2 of 12 samples failed (83.3% pass). Recovery time exceeded target (OT monitoring server rebuild)",
    "owner": "CIO / IT Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F05",
@@ -2777,7 +2777,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 60 samples failed (98.3% pass). Account created 3 days earlier; MFA enrolment still pending",
    "owner": "CISO",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F06",
@@ -2787,7 +2787,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 50 samples failed (98.0% pass). Session checked out without ticket reference",
    "owner": "CISO",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F07",
@@ -2797,7 +2797,7 @@
    "rating": "Compliant (observation)",
    "detail": "2 of 80 samples failed (97.5% pass). Access retained after role change; removed on audit request",
    "owner": "IT Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F08",
@@ -2807,7 +2807,7 @@
    "rating": "Compliant (observation)",
    "detail": "2 of 70 samples failed (97.1% pass). Rule older than 90 days without review",
    "owner": "OT Engineering Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F09",
@@ -2817,7 +2817,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 30 samples failed (96.7% pass). Host logging gap of 2 days (collector restarted)",
    "owner": "OT Engineering Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F10",
@@ -2827,7 +2827,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 48 samples failed (97.9% pass). Device still on batch certificate; unique cert scheduled",
    "owner": "IoT Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F11",
@@ -2837,7 +2837,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 28 samples failed (96.4% pass). Second sensor installed but comparison alert not enabled",
    "owner": "Operations Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F12",
@@ -2847,7 +2847,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 50 samples failed (98.0% pass). Storage bucket missing one baseline tag/setting",
    "owner": "Cloud Administrator",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F13",
@@ -2857,7 +2857,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 40 samples failed (97.5% pass). Database account missing from last access-list review",
    "owner": "Data Owner",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F14",
@@ -2867,7 +2867,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 40 samples failed (97.5% pass). Data set not yet labelled",
    "owner": "Data Owner",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F15",
@@ -2877,7 +2877,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 45 samples failed (97.8% pass). Emergency change applied before commit; drift alert raised and closed",
    "owner": "CISO / IT Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F16",
@@ -2887,7 +2887,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 24 samples failed (95.8% pass). Weekly drift report issued late / input check disabled",
    "owner": "AI/Data Science Lead",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F17",
@@ -2897,7 +2897,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 36 samples failed (97.2% pass). Approval recorded after the action was executed",
    "owner": "AI/Data Science Lead",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F18",
@@ -2907,7 +2907,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 60 samples failed (98.3% pass). Hourly incremental job failed once and re-ran",
    "owner": "CIO / IT Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F19",
@@ -2917,7 +2917,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 20 samples failed (95.0% pass). Failover step exceeded planned time",
    "owner": "CIO",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F20",
@@ -2927,7 +2927,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 24 samples failed (95.8% pass). Use case implemented but not yet tuned",
    "owner": "SOC Manager",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F21",
@@ -2937,7 +2937,7 @@
    "rating": "Compliant (observation)",
    "detail": "3 of 100 samples failed (97.0% pass). Staff member failed phishing simulation; retraining assigned",
    "owner": "CISO",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F22",
@@ -2947,7 +2947,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 25 samples failed (96.0% pass). Signature verified but BOM entry incomplete",
    "owner": "Procurement + CISO",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   },
   {
    "id": "F23",
@@ -2957,7 +2957,7 @@
    "rating": "Compliant (observation)",
    "detail": "1 of 60 samples failed (98.3% pass). Asset found in field survey, not yet in inventory",
    "owner": "CIO",
-   "due": "2027-02-04"
+   "due": "2027-02-17"
   }
  ],
  "n_findings": 23,

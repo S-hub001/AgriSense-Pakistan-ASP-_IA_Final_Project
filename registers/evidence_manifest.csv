@@ -38,5 +38,5 @@ EV-34,C34,C34_evidence.csv,Audit sample test results (CSV),5bd5d4bf9cecb5178eb90
 EV-35,C35,C35_evidence.csv,Audit sample test results (CSV),edd751d0f8fd6ff999cd62629209963b142902a7316b58de00e476c4a296890a
 EV-36,C36,C36_evidence.csv,Audit sample test results (CSV),d5a2ab4728473597babe518358a92f4bb65524d73cd224c20cbac7deaa771ee9
 EV-37,C37,C37_evidence.csv,Audit sample test results (CSV),b8862c2c4832c8701e2e7410bc19d18b59a9d0af1660d234420f5b07abc9e3ca
-EV-41,C35,../docs/PQC_Migration_Plan.md,Approved PQC migration plan (C35),5821812248298f09bba64caee2cf1e138c0d22b9fe207e9938c244e9bceaa166
-EV-42,"C23,C25,C26,C38,C39",../docs/AI_Governance_Policy.md,"AI governance policy (C23, C25, C26, C38, C39)",682858ac291b22034db1fcee55b5d931b4d9b2ee7dbe498fc982b5fadda97d9f
+EV-41,C35,../docs/PQC_Migration_Plan.md,Approved PQC migration plan (C35),49f82cdbd029e4f8e5be2b942fc1a9a4d2a10d4bcce0a55df5525e7b85bf5d09
+EV-42,"C23,C25,C26,C38,C39",../docs/AI_Governance_Policy.md,"AI governance policy (C23, C25, C26, C38, C39)",3433fdb7281de7bb26d2e4cdd8ec4b4796480d0dd7a702d9110bfaf07253f22a

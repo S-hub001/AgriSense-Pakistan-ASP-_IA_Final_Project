@@ -105,7 +105,8 @@ def main():
     ai_ready = round(ai_obt / ai_max * 10, 2)
 
     # ---- findings
-    today = dt.date.fromisoformat(D.ASSESSMENT_DATE)
+    today = dt.datetime.strptime(D.ASSESSMENT_DATE, "%d-%m-%Y").date()
+
     days = {"Ineffective": 30, "Partially effective": 90}
     findings = []; k = 1
     for c in ctl.values():
